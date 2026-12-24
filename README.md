@@ -5,7 +5,7 @@
 QueueLens helps ML teams answer: **Is the model's error above our threshold, or
 are we still waiting for enough feedback to tell?**
 
-It records how reviews were selected, tracks missing labels, and produces
+It records how reviews were selected, tracks missing labels, and produced
 threshold decisions with explicit uncertainty and assumptions. A React dashboard
 connects those decisions to the review queue and their replayable evidence.
 
