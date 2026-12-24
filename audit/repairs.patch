@@ -1,0 +1,1213 @@
+--- original/README.md
++++ audited/README.md
+@@ -1,4 +1,10 @@
+-# QueueLens
++# QueueLens 0.2.1 — audited baseline
++
++This checkout contains Phase 0 repairs. The proposed delay-sensitivity mechanism
++is a design awaiting approval, not an implemented feature. Read
++[audit findings](audit/PHASE_0_AUDIT.md) and [the mathematical design](audit/PHASE_1_DESIGN.md).
++Historical experiment files have not been regenerated using the repaired code.
++
+ 
+ QueueLens estimates classifier error when only some predictions are reviewed and
+ labels arrive late. It records how reviews were selected, tracks pending labels,
+@@ -28,7 +34,7 @@
+ 2. Select a review batch using uniform, stratified or adaptive allocation.
+ 3. Submit selected review outcomes individually or in an atomic CSV/JSON batch.
+ 4. Inspect population error bounds at a chosen replay time.
+-5. Register a future monitoring plan before recording labels for the planned batches.
++5. Create every target batch, then register a future plan before recording any target labels.
+ 6. Inspect completed worker decisions and download the plan report.
+ 
+ The dashboard shows a single adaptive or stratified batch using Hoeffding bounds.
+@@ -89,8 +95,7 @@
+ 
+ ## Data and access
+ 
+-The default service binds to localhost. Optional bearer-token access protects API data routes. Public deployment still needs TLS, tenant isolation, request limits and an independent security review. Current raw request
+-bodies are parsed in memory. CSV imports have application limits of 10,000 rows
++The default service binds to localhost. Optional bearer-token access protects API data routes. Public deployment still needs TLS, tenant isolation, request limits and an independent security review. Incoming bodies are limited to 6 MB before parsing and are still parsed in memory. CSV imports have application limits of 10,000 rows
+ and 5 MB. The durable review queue limits active jobs and uses deadline ordering, worker leases and retry limits. Completed records remain in SQLite, so database retention and total-process memory limits require further work.
+ 
+ Preserve the database by stopping the application before copying it. The
+@@ -135,8 +140,8 @@
+ labels. Strong adaptation performance remains a research target. The experiment
+ uses ephemeral model state, with reproducible data and review seeds.
+ 
+-Use single-batch assessments for the review-trained learner. Rolling guarantees
+-need additional analysis when earlier reviews influence future predictions.
++Use single-batch assessments for the review-trained learner. The repaired rolling default combines per-block intervals conservatively.
++The optional fixed-independent pooled baseline requires stronger assumptions.
+ 
+ The review queue enforces an admitted-job count and retains records in SQLite.
+ It does not impose a global process-RAM or total-disk cap. The replay memory
+--- original/RELEASE_STATUS.md
++++ audited/RELEASE_STATUS.md
+@@ -1,116 +1,11 @@
+-# QueueLens 0.2.0 release status
++# QueueLens 0.2.1 audit repair
+ 
+-This release is a local research prototype with a connected prediction,
+-review, estimation, scheduling and dashboard workflow.
++This release repairs the 0.2.0 baseline and includes the Phase 1 design for approval.
++The delay-sensitivity mechanism is not implemented. Original experiments and old
++reports are historical development artifacts and have not been regenerated.
+ 
+-## Completed application scope
+-
+-- Installable Python package with API and worker commands.
+-- Persistent predictions, label revisions and immutable audit batches.
+-- Uniform, stratified and experimental adaptive review selection.
+-- Recorded inclusion probabilities and history snapshots.
+-- Atomic prediction and label JSON/CSV imports with safe retries.
+-- Single-batch error estimates, pending bounds and confidence decisions.
+-- Rolling uniform-sample decisions with Hoeffding and binary KL bounds.
+-- ADWIN reviewed-error change signals with the optional River dependency.
+-- Finite saved monitoring plans with equal error allocation across checks.
+-- Automatic worker, retry records, restart replay and status inspection.
+-- Dashboard CSV uploads, batch creation, individual labels, plan creation,
+-  historical queries and JSON report downloads.
+-- River pipeline on SEA and Elec2 with model and sampling diagnostics.
+-- Benchmark records, paired bootstrap analysis and exact small-design checks.
+-- Isolated benchmark runner with archived source and result files.
+-- Windows launcher, container definition, CI configuration and setup guide.
+-- Durable review queue with active capacity, deadlines, leases, retries and completion.
+-- Incident evidence summaries with explicit uncertainty about cause.
+-- Review-driven River training after label arrival.
+-- Optional shared API token and protected dashboard requests and downloads.
+-- Selected-ID metadata replay that avoids loading unrelated feature payloads.
+-
+-## Verified in the cloud workspace
+-
+-| Check | Outcome |
+-|---|---|
+-| API workflow and historical replay | Passed |
+-| Regression suite | 16 tests passed |
+-| Review leases, retries, capacity and external completion | Passed |
+-| Token-protected dashboard queue and report workflow | Passed |
+-| Atomic JSON and CSV rollback | Passed |
+-| 32 concurrent identical prediction writes | Exactly one inserted record |
+-| Live API and scheduled worker | Passed |
+-| Adaptive scheduled decision | Passed |
+-| Worker failure recovery and retry | Passed |
+-| Chromium prediction import through review completion | Passed |
+-| Chromium plan creation, refresh and report download | Passed |
+-| Narrow-screen layout and JavaScript exception checks | Passed |
+-| Exact six-element estimator enumeration | Passed all 576 samples and 9,216 pending cases |
+-| Package wheel build and separate target installation | Passed |
+-| Docker image build | Passed with a trusted CA build secret in this workspace |
+-| Non-root container API, worker and report | Passed |
+-| Windows Python 3.14 runtime dependency resolution | Passed binary-only pip dry-run |
+-| Windows Python 3.14 ML and verification dependency resolution | Passed binary-only pip dry-run |
+-
+-The application checks ran on Linux Python 3.12. Native Windows execution,
+-installation, console shutdown and browser behavior remain to be checked.
+-Windows resolver summaries are saved under docs. They establish dependency
+-availability for the specified target, without executing Windows binaries.
+-
+-Container builds in this workspace required its trusted proxy CA bundle.
+-A build secret supplied it to pip with certificate verification enabled.
+-The certificate was excluded from image layers and the release archive.
+-
+-The GitHub workflow is included as configuration. It has not been run on GitHub
+-because no repository has been connected or published.
+-
+-## Mathematical and engineering limits
+-
+-Adaptive and stratified reviews currently support single-batch Hoeffding
+-decisions. Rolling decisions require independent uniform samples from disjoint
+-blocks. Binary KL also requires equal sampling fractions. Confidence statements
+-depend on the stated design assumptions and need independent mathematical review.
+-
+-Scheduled plans fix windows and error allocations before labels for its target batches are
+-recorded. Manual exploratory windows each use their requested allowance.
+-The software does not establish coverage across arbitrary repeated exploratory
+-window selections. Historical data corrections and externally supplied timestamps
+-need operational governance in a real deployment.
+-
+-The default service is local and supports an optional shared API token. The active review-job count is bounded, while total database growth and process RSS remain outside that bound. Tenant isolation, retention, TLS deployment review and production load testing remain future work.
+-The container uses a non-root user and persistent data volume. Raw HTTP bodies
+-are parsed in memory and CSV limits apply at the application layer.
+-
+-## Additional results
+-
+-The closed learning experiment applied 200 updates after selected label arrival,
+-with a peak of 20 pending reviews. Both the frozen and updating models performed
+-poorly after the severe label reversal. The output is preserved without a claim
+-of successful adaptation.
+-
+-In one 1,000-record metadata replay microbenchmark, full-feature replay peaked
+-at 4,799,028 Python-allocated bytes and selected twenty-record metadata replay
+-peaked at 15,356 bytes. The scopes return different data volumes by design.
+-These tracemalloc results are development measurements, not a total-memory
+-guarantee or novelty claim.
+-
+-## Research and university IP scope
+-
+-The recorded experiments are development studies. Adaptive review allocation
+-helps in some stable scenarios and can lose under stale history. ADWIN outperformed
+-the threshold monitor in a tested change-detection scenario. Existing statistical
+-methods remain established prior work.
+-
+-Journal readiness, novelty, general performance and patentability are unverified.
+-The basic capacity and lease controller is implemented using established techniques. A patent-oriented novel mechanism remains unverified. A claim-level patent
+-search, university ownership review and faculty assessment remain necessary.
+-Use docs/research_status.md and the existing Presentation.md outlines to prepare
+-a manuscript and confidential invention discussion based on actual contributions.
+-
+-## Release contents
+-
+-The source ZIP includes current code, docs, sample CSV files, checks and
+-development results. It excludes local databases, virtual environments, build
+-directories and copies of run workspaces. Selected run metadata and artifacts
+-are retained. A SHA-256 sidecar identifies the ZIP contents.
+-
+-The original report and blueprint preserve earlier research proposals.
+-README.md, START_HERE_WINDOWS.md and this status document describe this release.
++Read `audit/PHASE_0_AUDIT.md`, `audit/PHASE_1_DESIGN.md` and
++`audit/verification.json` for the current scope, mathematical assumptions and
++verification evidence. Regression, HTTP, live-worker and browser checks run on
++Linux. Native Windows and production deployment remain unverified. Old package
++and Docker evidence does not establish verification of this repaired source.
+--- original/START_HERE_WINDOWS.md
++++ audited/START_HERE_WINDOWS.md
+@@ -32,8 +32,7 @@
+ 9. Set replay time at or after label arrival and load the decision. Earlier replay
+    times continue to hide those labels. The UI reports pending review counts
+    and uncertainty as well as the decision.
+-10. For future scheduled monitoring, register the plan before saving labels for
+-    its planned batches. Enter check times and batch IDs. The worker runs due checks
++10. For future scheduled monitoring, create all its batches and register the plan before saving their labels. Enter check times and batch IDs. The worker runs due checks
+     every five seconds. Use the status form to inspect progress and download its
+     JSON report. Plans and completed results are immutable.
+ 11. Press Ctrl+C in the launch terminal to stop. Data lives in
+--- original/docs/component_status.md
++++ audited/docs/component_status.md
+@@ -1,3 +1,7 @@
++> Audit update: this document describes the original baseline. The authoritative
++> corrections, two-clock replay contract, conservative rolling default and
++> remaining assumptions are in `audit/PHASE_0_AUDIT.md`. Phase 2 is unbuilt.
++
+ # Original component plan and current scope
+ 
+ | Planned component | Implemented scope | Remaining validation or deployment work |
+--- original/docs/event-log.md
++++ audited/docs/event-log.md
+@@ -1,3 +1,7 @@
++> Audit update: this document describes the original baseline. The authoritative
++> corrections, two-clock replay contract, conservative rolling default and
++> remaining assumptions are in `audit/PHASE_0_AUDIT.md`. Phase 2 is unbuilt.
++
+ # Event log, first independent QueueLens component
+ 
+ `src/queuelens/eventlog.py` records immutable model predictions and append-only
+--- original/docs/math_notes.md
++++ audited/docs/math_notes.md
+@@ -1,3 +1,7 @@
++> Audit update: this document describes the original baseline. The authoritative
++> corrections, two-clock replay contract, conservative rolling default and
++> remaining assumptions are in `audit/PHASE_0_AUDIT.md`. Phase 2 is unbuilt.
++
+ # Statistical notes for faculty review
+ 
+ These notes describe established sampling and concentration arguments underlying
+--- original/docs/research_status.md
++++ audited/docs/research_status.md
+@@ -1,3 +1,7 @@
++> Audit update: this document describes the original baseline. The authoritative
++> corrections, two-clock replay contract, conservative rolling default and
++> remaining assumptions are in `audit/PHASE_0_AUDIT.md`. Phase 2 is unbuilt.
++
+ # Research continuation and contribution boundaries
+ 
+ ## Implemented work
+--- original/examples/verify_browser.py
++++ audited/examples/verify_browser.py
+@@ -29,6 +29,15 @@
+    page.locator('input[name=time]').fill('2026-01-01T00:00')
+    page.locator('#submit').click()
+    page.wait_for_function("document.querySelector('#status').textContent === 'More evidence needed'")
++   import json
++   from urllib.request import Request
++   def setup(route,body):
++    headers={'Content-Type':'application/json'}
++    if os.environ.get('QUEUELENS_API_TOKEN'):headers['Authorization']='Bearer '+os.environ['QUEUELENS_API_TOKEN']
++    with urlopen(Request('http://127.0.0.1:8129'+route,data=json.dumps(body).encode(),headers=headers)) as response:
++     assert response.status==200 or response.status==201
++   setup('/v1/predictions',dict(model_version='fresh-browser-model',event_id='x',event_time='2026-01-01T00:00:00Z',probability=.1))
++   setup('/v1/blocks',dict(model_version='fresh-browser-model',block_id='future-batch',event_ids=['x'],request_time='2026-01-01T00:00:00Z',budget=1))
+    page.locator('summary').filter(has_text='Create a monitoring plan').click()
+    page.locator('#create-plan input[name=plan_id]').fill('browser-plan')
+    page.locator('#create-plan input[name=model_version]').fill('fresh-browser-model')
+@@ -106,6 +115,11 @@
+    page.wait_for_function("document.querySelector('#pending').textContent==='1'")
+    page.locator('#load-diagnostics').click()
+    page.wait_for_function("document.querySelector('#diagnostics').textContent.includes('Cause remains unidentified')")
++   # Editing the query must not leave evidence for the previous population visible.
++   page.locator('#query [name=threshold]').fill('31')
++   assert page.locator('#result').is_hidden()
++   assert page.locator('#diagnostics').text_content()==''
++   assert page.locator('#signals').text_content()==''
+    assert not errors,errors
+    page.set_viewport_size(dict(width=390,height=844))
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+--- original/examples/verify_integration.py
++++ audited/examples/verify_integration.py
+@@ -28,6 +28,8 @@
+             assert client.get(url,params=dict(as_of="2026-01-01T01:00:00Z")).json()["risk"]["pending"]==0
+             assert client.get(url,params=dict(as_of=timestamp)).json()["risk"]["pending"]==8
+             future=(datetime.now(timezone.utc)+timedelta(days=1)).isoformat()
++            assert client.post("/v1/predictions",json=dict(model_version="new-model",event_id="new",event_time=timestamp,probability=.1)).status_code==201
++            assert client.post("/v1/blocks",json=dict(model_version="new-model",block_id="future-batch",event_ids=["new"],request_time=timestamp,budget=1)).status_code==200
+             plan=dict(plan_id="verify-plan",model_version="new-model",
+                       checks=[dict(as_of=future,block_ids=["future-batch"])])
+             assert client.post("/v1/plans",json=plan).status_code==200
+--- original/examples/verify_live_monitor.py
++++ audited/examples/verify_live_monitor.py
+@@ -42,13 +42,13 @@
+                     time.sleep(.1)
+             start=datetime.now(timezone.utc)
+             cutoff=(start+timedelta(seconds=5)).isoformat()
+-            request("/v1/plans",dict(plan_id="live",model_version="v",
+-                checks=[dict(as_of=cutoff,block_ids=["b"])]))
+             for i in range(10):
+                 request("/v1/predictions",dict(model_version="v",event_id=str(i),
+                     event_time=start.isoformat(),probability=.1))
+             draw=request("/v1/blocks",dict(model_version="v",block_id="b",event_ids=[str(i) for i in range(10)],
+                          request_time=start.isoformat(),budget=10))
++            request("/v1/plans",dict(plan_id="live",model_version="v",
++                checks=[dict(as_of=cutoff,block_ids=["b"])]))
+             for audit in draw["selections"]:
+                 request("/v1/labels",dict(model_version="v",event_id=audit["event_id"],
+                                          arrival_time=start.isoformat(),label=1))
+--- original/experiments/block_benchmark.py
++++ audited/experiments/block_benchmark.py
+@@ -16,13 +16,13 @@
+         for i in range(200):
+             prediction = generator.randrange(2)
+             label = prediction ^ int(generator.random() < error_rate)
+-            rows.append(dict(event_id=str(i), model_version="v",
++            rows.append(dict(event_id=f"{block}:{i}", model_version="v",
+                              probability=.9 if prediction else .1, label=label))
+         audits = allocate_audits([Candidate(r["event_id"], int(r["probability"] >= .5))
+                                  for r in rows], budget, block_id=str(block), seed=seed*100+block)
+         arrivals = {}
+         for audit in audits:
+-            row = rows[int(audit.event_id)]
++            row = rows[int(audit.event_id.split(":")[-1])]
+             correct = (row["probability"] >= .5) == row["label"]
+             delayed = block >= 10 and (
+                 (slow == "correct_only" and correct) or
+@@ -47,7 +47,7 @@
+                     if identity not in seen and arrivals[audit.event_id] <= tick:
+                         due.append((arrivals[audit.event_id],index,audit.event_id))
+             for arrival,index,event_id in sorted(due):
+-                row = blocks[index][0][int(event_id)]
++                row = blocks[index][0][int(event_id.split(":")[-1])]
+                 detector.update(int((row["probability"] >= .5) != row["label"]))
+                 seen.add((index,event_id))
+                 if detector.drift_detected:
+@@ -80,8 +80,8 @@
+             if method == "bounded":
+                 status = decide(visible, audits, threshold=.3, alpha=.05/20).status
+             else:
+-                returned = [visible[int(a.event_id)] for a in audits
+-                            if visible[int(a.event_id)]["label"] is not None]
++                returned = [visible[int(a.event_id.split(":")[-1])] for a in audits
++                            if visible[int(a.event_id.split(":")[-1])]["label"] is not None]
+                 status = "insufficient_evidence"
+                 if returned:
+                     error = mean((r["probability"] >= .5) != r["label"] for r in returned)
+--- original/experiments/monitor_objectives.py
++++ audited/experiments/monitor_objectives.py
+@@ -16,13 +16,13 @@
+             blocks=[]
+             for block in range(20):
+                 rate=rates[int(block>=10)]
+-                rows=[dict(event_id=str(i),model_version="v",probability=.1,
++                rows=[dict(event_id=f"{block}:{i}",model_version="v",probability=.1,
+                            label=int(rng.random()<rate)) for i in range(200)]
+-                draw=allocate_audits([Candidate(str(i),0) for i in range(200)],100,
++                draw=allocate_audits([Candidate(f"{block}:{i}",0) for i in range(200)],100,
+                                      block_id=str(block),seed=seed*100+block)
+                 signals=0
+                 for audit in draw:
+-                    detector.update(rows[int(audit.event_id)]["label"])
++                    detector.update(rows[int(audit.event_id.split(":")[-1])]["label"])
+                     signals+=detector.drift_detected
+                 blocks.append((rows,draw))
+                 window=blocks[max(0,block-4):]
+--- original/pyproject.toml
++++ audited/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "queuelens"
+-version = "0.2.0"
++version = "0.2.1"
+ description = "Local monitoring of classifier error under delayed sampled feedback"
+ requires-python = ">=3.12"
+ dependencies = [
+--- original/scripts/package_release.py
++++ audited/scripts/package_release.py
+@@ -1,24 +1,49 @@
+-"""Create the QueueLens source ZIP while excluding local and build artifacts."""
++"""Create a source ZIP excluding runtime databases, secrets and linked files."""
++import argparse
+ from hashlib import sha256
+ from pathlib import Path
+ from zipfile import ZipFile,ZIP_DEFLATED
+ 
+-root=Path(__file__).resolve().parents[1]
+-target=root.parent/"QueueLens.zip"
+-excluded={".git",".venv","__pycache__","local-data","build","dist"}
+-with ZipFile(target,"w",ZIP_DEFLATED) as archive:
+-    for path in sorted(root.rglob("*")):
+-        relative=path.relative_to(root)
+-        if not path.is_file() or any(p in excluded or p.endswith(".egg-info") for p in relative.parts):
+-            continue
+-        if ".sqlite3" in path.name or path.name==".env":
+-            continue
+-        if relative.parts[0]=="runs" and "workspace" in relative.parts:
+-            continue
+-        archive.write(path,relative.as_posix())
+-    if archive.testzip() is not None:
+-        raise RuntimeError("Release archive failed integrity check")
+-    count=len(archive.namelist())
+-fingerprint=sha256(target.read_bytes()).hexdigest()
+-target.with_suffix(".zip.sha256").write_text(fingerprint+"  "+target.name+"\n")
+-print(f"Packaged {count} files into {target}")
++EXCLUDED={'.git','.venv','__pycache__','local-data','build','dist'}
++
++def releasable(path,root):
++    relative=path.relative_to(root)
++    if not path.is_file() or path.is_symlink():
++        return False
++    if not path.resolve().is_relative_to(root.resolve()):
++        return False
++    if any(p in EXCLUDED or p.endswith('.egg-info') for p in relative.parts):
++        return False
++    if path.name.startswith('.env') or path.suffix.lower() in ('.pem','.key','.db','.db3','.sqlite','.sqlite3'):
++        return False
++    if path.name.endswith(('-wal','-shm','-journal')):
++        return False
++    if relative.parts[0]=='runs' and 'workspace' in relative.parts:
++        return False
++    # --database permits extensionless names; inspect the SQLite file signature.
++    with path.open('rb') as stream:
++        if stream.read(16)==b'SQLite format 3\x00':
++            return False
++    return True
++
++def package(root,target):
++    if target.resolve().is_relative_to(root.resolve()):
++        raise ValueError('Save the release outside its source tree')
++    with ZipFile(target,'w',ZIP_DEFLATED) as archive:
++        for path in sorted(root.rglob('*')):
++            if releasable(path,root):
++                archive.write(path,path.relative_to(root).as_posix())
++        if archive.testzip() is not None:
++            raise RuntimeError('Release archive failed integrity check')
++        count=len(archive.namelist())
++    target.with_suffix('.zip.sha256').write_text(sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
++    print(f'Packaged {count} files into {target}')
++
++def main():
++    root=Path(__file__).resolve().parents[1]
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output',type=Path,default=root.parent/'QueueLens.zip')
++    args=parser.parse_args()
++    package(root,args.output)
++
++if __name__=='__main__':main()
+--- original/src/queuelens/adaptive.py
++++ audited/src/queuelens/adaptive.py
+@@ -19,6 +19,8 @@
+     """
+     if not isfinite(history_weight) or not 0 <= history_weight <= 1:
+         raise ValueError("history_weight must be finite and in [0,1]")
++    if type(seed) is not int:
++        raise ValueError("seed must be an integer")
+     candidates = list(candidates)
+     history = history or {}
+     if type(budget) is not int or type(minimum) is not int or minimum < 1:
+@@ -29,7 +31,7 @@
+         raise ValueError("Candidate IDs must be unique")
+     groups = {}
+     for candidate in candidates:
+-        if not candidate.event_id or candidate.predicted_class not in (0,1):
++        if not candidate.event_id or (type(candidate.predicted_class) is not int or candidate.predicted_class not in (0,1)):
+             raise ValueError("Invalid candidate")
+         groups.setdefault(candidate.predicted_class,[]).append(candidate)
+     settings = {}
+--- original/src/queuelens/api.py
++++ audited/src/queuelens/api.py
+@@ -20,6 +20,7 @@
+ from .signals import change_signals
+ from .queue import ReviewQueue,QueueFull
+ from .diagnostics import diagnose
++from .http_limits import BodyLimitMiddleware
+ 
+ class Input(BaseModel):
+     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+@@ -62,10 +63,11 @@
+     threshold: float = Field(default=.3, ge=0, le=1)
+     alpha: float = Field(default=.05, gt=0, lt=1)
+     bound: Literal["hoeffding", "kl"] = "hoeffding"
++    knowledge_as_of: AwareDatetime | None = None
+ 
+ class ScheduledCheck(Input):
+     as_of: AwareDatetime
+-    block_ids: list[str] = Field(min_length=1)
++    block_ids: list[str] = Field(min_length=1,max_length=100)
+ 
+ class PlanInput(Input):
+     plan_id: str = Field(min_length=1)
+@@ -99,7 +101,8 @@
+ 
+ def create_app(database=None,api_token=None):
+     database = database or os.environ.get("QUEUELENS_DB","queuelens.sqlite3")
+-    application = FastAPI(title="QueueLens", version="0.2.0")
++    application = FastAPI(title="QueueLens", version="0.2.1")
++    application.add_middleware(BodyLimitMiddleware)
+     expected_token = os.environ.get("QUEUELENS_API_TOKEN","") if api_token is None else api_token
+ 
+     @application.middleware("http")
+@@ -110,6 +113,18 @@
+                 return JSONResponse(status_code=401,content={"detail":"A valid API token is required"})
+         return await call_next(request)
+ 
++
++    def read_window(store,version,block_ids,as_of,knowledge_as_of=None):
++        size=0
++        for block_id in block_ids:
++            saved=store._db.execute("SELECT specification FROM audit_blocks WHERE model_version=? AND block_id=?",
++                                    (version,block_id)).fetchone()
++            if saved is None:
++                raise KeyError("Unknown audit block")
++            size+=len(json.loads(saved[0])[0])
++        if size>10000:
++            raise ValueError("A window may contain at most 10000 predictions")
++        return [store.replay_block(version,b,as_of,include_features=False,knowledge_as_of=knowledge_as_of) for b in block_ids]
+ 
+     def failure(error):
+         code = 429 if isinstance(error,QueueFull) else 409 if isinstance(error,EventConflict) else 404 if isinstance(error,KeyError) else 422
+@@ -239,13 +254,16 @@
+ 
+     @application.get("/v1/blocks/{model_version}/{block_id}/decision")
+     def decision(model_version: str, block_id: str, as_of: AwareDatetime,
++                 knowledge_as_of: AwareDatetime | None = None,
+                  threshold: float = Query(default=.3,ge=0,le=1),
+                  alpha: float = Query(default=.05,gt=0,lt=1)):
+         try:
+             with AuditStore(database) as store:
+-                rows, audits = store.replay_block(model_version,block_id,as_of,include_features=False)
++                rows, audits = store.replay_block(model_version,block_id,as_of,include_features=False,knowledge_as_of=knowledge_as_of)
+             return {"review_count":len(audits), "risk":asdict(estimate_risk(rows,audits)),
+-                    "decision":asdict(decide(rows,audits,threshold=threshold,alpha=alpha))}
++                    "decision":asdict(decide(rows,audits,threshold=threshold,alpha=alpha)),
++                    "replay_mode":"as_known" if knowledge_as_of else "retrospective_event_time",
++                    "validity_scope":"Fixed population and random draw with immutable binary outcomes; new windows/plans require separate multiplicity control"}
+         except (ValueError, KeyError) as error:
+             failure(error)
+     @application.post("/v1/windows/decision")
+@@ -254,14 +272,15 @@
+             if len(set(body.block_ids)) != len(body.block_ids):
+                 raise ValueError("Choose distinct block IDs")
+             with AuditStore(database) as store:
+-                blocks = [store.replay_block(body.model_version, block, body.as_of,include_features=False)
+-                          for block in body.block_ids]
++                blocks = read_window(store,body.model_version,body.block_ids,body.as_of,body.knowledge_as_of)
+             ids = [row["event_id"] for rows, _ in blocks for row in rows]
+             if len(ids) != len(set(ids)):
+                 raise ValueError("Window blocks must have disjoint prediction membership")
+             decision = decide_window(blocks, threshold=body.threshold,
+                                      alpha=body.alpha, bound=body.bound)
+             return {"decision":asdict(decision),
++                    "replay_mode":"as_known" if body.knowledge_as_of else "retrospective_event_time",
++                    "validity_scope":"One fixed window; repeated new window selection is not jointly controlled",
+                     "review_count":sum(len(audits) for _, audits in blocks),
+                     "risk":{"pending":sum(estimate_risk(rows,audits).pending
+                                          for rows,audits in blocks)}}
+@@ -334,8 +353,7 @@
+             if len(body.block_ids) != len(set(body.block_ids)):
+                 raise ValueError("Choose distinct block IDs")
+             with AuditStore(database) as store:
+-                blocks = [store.replay_block(body.model_version,b,body.as_of,include_features=False)
+-                          for b in body.block_ids]
++                blocks = read_window(store,body.model_version,body.block_ids,body.as_of,body.knowledge_as_of)
+             return change_signals(blocks)
+         except ImportError:
+             raise HTTPException(status_code=503,detail="Install QueueLens with its ml extra to enable ADWIN.")
+@@ -386,7 +404,7 @@
+             if len(set(body.block_ids))!=len(body.block_ids):
+                 raise ValueError("Choose distinct batch IDs")
+             with AuditStore(database) as store:
+-                blocks=[store.replay_block(body.model_version,b,body.as_of,include_features=False) for b in body.block_ids]
++                blocks=read_window(store,body.model_version,body.block_ids,body.as_of,body.knowledge_as_of)
+             return diagnose(blocks,body.threshold,body.alpha)
+         except (ValueError,KeyError) as error:
+             failure(error)
+--- original/src/queuelens/decision.py
++++ audited/src/queuelens/decision.py
+@@ -32,8 +32,8 @@
+     lower = max(0., risk.lower - margin)
+     upper = min(1., risk.upper + margin)
+     status = "insufficient_evidence"
+-    if lower > threshold + 1e-12:
++    if lower > threshold:
+         status = "alert"
+-    elif upper <= threshold + 1e-12:
++    elif upper <= threshold:
+         status = "within_limit"
+     return Decision(status, lower, upper)
+--- original/src/queuelens/diagnostics.py
++++ audited/src/queuelens/diagnostics.py
+@@ -10,9 +10,14 @@
+     if len(versions)!=1:
+         raise ValueError("Choose one model version")
+     identity=set()
++    population=set()
+     pending=returned=errors=0
+     latencies=[]
+     for rows,audits in blocks:
++        keys={(row["model_version"],row["event_id"]) for row in rows}
++        if population.intersection(keys):
++            raise ValueError("Review block populations overlap")
++        population.update(keys)
+         by_id={row["event_id"]:row for row in rows}
+         for audit in audits:
+             if audit.event_id in identity:
+--- original/src/queuelens/eventlog.py
++++ audited/src/queuelens/eventlog.py
+@@ -85,6 +85,19 @@
+                 ON labels(model_version, arrival_time);
+             """
+         )
++        # Migrate old databases conservatively. Their original ingestion times
++        # are unknowable, so old rows become operationally visible at migration.
++        with self._db:
++            self._db.execute("BEGIN IMMEDIATE")
++            for table in ("predictions", "labels"):
++                columns = {r["name"] for r in self._db.execute(f"PRAGMA table_info({table})")}
++                if "recorded_at" not in columns:
++                    self._db.execute(f"ALTER TABLE {table} ADD COLUMN recorded_at TEXT")
++                    self._db.execute(f"UPDATE {table} SET recorded_at=?", (_utc(datetime.now(timezone.utc)),))
++                for operation in ("UPDATE", "DELETE"):
++                    self._db.execute(f"""CREATE TRIGGER IF NOT EXISTS {table}_no_{operation.lower()}
++                        BEFORE {operation} ON {table} BEGIN
++                        SELECT RAISE(ABORT, 'Event rows are append-only'); END""")
+         self._db.commit()
+ 
+     def close(self) -> None:
+@@ -110,10 +123,12 @@
+             return [self._record_prediction(event) for event in events]
+ 
+     def _record_prediction(self, event: PredictionEvent) -> bool:
+-        if not event.model_version or not event.event_id:
++        if not isinstance(event.model_version,str) or not isinstance(event.event_id,str) or not event.model_version or not event.event_id:
+             raise ValueError("model_version and event_id must be non-empty")
+         if not math.isfinite(event.probability) or not 0 <= event.probability <= 1:
+             raise ValueError("probability must be finite and between 0 and 1")
++        if not isinstance(event.features,dict):
++            raise ValueError("features must be a JSON object")
+         timestamp = _utc(event.event_time)
+         features = _json(event.features)
+         key = (event.model_version, event.event_id)
+@@ -124,7 +139,8 @@
+         ).fetchone()
+         if old is None:
+             self._db.execute(
+-                "INSERT INTO predictions VALUES (?, ?, ?, ?, ?)", values
++                "INSERT INTO predictions (model_version,event_id,event_time,probability,features_json,recorded_at) "
++                "VALUES (?, ?, ?, ?, ?, ?)", (*values, _utc(datetime.now(timezone.utc)))
+             )
+             return True
+         if tuple(old) != values[2:]:
+@@ -146,7 +162,7 @@
+             return [self._record_label(event) for event in events]
+ 
+     def _record_label(self, event: LabelEvent) -> bool:
+-        if not event.model_version or not event.event_id:
++        if not isinstance(event.model_version,str) or not isinstance(event.event_id,str) or not event.model_version or not event.event_id:
+             raise ValueError("model_version and event_id must be non-empty")
+         if type(event.label) is not int or event.label not in (0, 1):
+             raise ValueError("label must be integer 0 or 1")
+@@ -167,7 +183,16 @@
+             "WHERE model_version=? AND event_id=? AND revision=?", values[:3]
+         ).fetchone()
+         if old is None:
+-            self._db.execute("INSERT INTO labels VALUES (?, ?, ?, ?, ?)", values)
++            inconsistent = self._db.execute("""SELECT 1 FROM labels
++                WHERE model_version=? AND event_id=? AND
++                ((revision < ? AND arrival_time >= ?) OR
++                 (revision > ? AND arrival_time <= ?)) LIMIT 1""",
++                (*values[:2], event.revision, values[3], event.revision, values[3])).fetchone()
++            if inconsistent:
++                raise ValueError("Revision numbers must increase with label arrival time")
++            self._db.execute("INSERT INTO labels "
++                "(model_version,event_id,revision,arrival_time,label,recorded_at) VALUES (?,?,?,?,?,?)",
++                (*values, _utc(datetime.now(timezone.utc))))
+             return True
+         if tuple(old) != values[3:]:
+             raise EventConflict(f"label revision already exists with different contents: {values[:3]}")
+@@ -175,37 +200,49 @@
+ 
+ 
+     def replay(self, model_version: str, as_of: datetime, event_ids=None,
+-               include_features=True) -> list[dict[str, Any]]:
+-        """Return only selected predictions and label revisions visible at as_of."""
++               include_features=True, *, knowledge_as_of: datetime | None = None):
++        """Event-time retrospective view; optional ingestion cutoff for operational replay.
++
++        Without knowledge_as_of this intentionally reconstructs supplied event
++        timestamps using all records currently stored. It is not an as-known-then
++        claim. Operational checks always supply a trusted ingestion cutoff.
++        """
+         cutoff = _utc(as_of)
++        known = None if knowledge_as_of is None else _utc(knowledge_as_of)
+         ids = None if event_ids is None else sorted(set(event_ids))
+-        if ids is not None and not ids:
++        if ids == []:
+             return []
+-        if ids is not None and len(ids)>500:
+-            result=[]
+-            for offset in range(0,len(ids),500):
+-                result.extend(self.replay(model_version,as_of,ids[offset:offset+500],include_features))
+-            return sorted(result,key=lambda item:(item["event_time"],item["event_id"]))
+-        features_column = "p.features_json" if include_features else "'{}' AS features_json"
+-        query = f"""
+-            SELECT p.model_version, p.event_id, p.event_time, p.probability,
+-                   {features_column}, l.arrival_time, l.label, l.revision
+-            FROM predictions AS p
+-            LEFT JOIN labels AS l ON l.model_version=p.model_version
+-                AND l.event_id=p.event_id AND l.arrival_time <= ?
+-                AND l.revision=(SELECT MAX(l2.revision) FROM labels l2
+-                    WHERE l2.model_version=l.model_version
+-                      AND l2.event_id=l.event_id AND l2.arrival_time <= ?)
+-            WHERE p.model_version=? AND p.event_time <= ?
+-        """
+-        parameters=[cutoff,cutoff,model_version,cutoff]
+-        if ids is not None:
+-            query += " AND p.event_id IN ("+",".join("?" for _ in ids)+")"
+-            parameters.extend(ids)
+-        query += " ORDER BY p.event_time,p.event_id"
+-        result=[]
+-        for row in self._db.execute(query,parameters):
+-            item=dict(row)
+-            item["features"]=json.loads(item.pop("features_json"))
+-            result.append(item)
+-        return result
++        own_transaction = not self._db.in_transaction
++        if own_transaction:
++            self._db.execute("BEGIN")
++        try:
++            result = []
++            chunks = [None] if ids is None else [ids[i:i+500] for i in range(0,len(ids),500)]
++            features = "p.features_json" if include_features else "'{}' AS features_json"
++            for chunk in chunks:
++                label_visibility = " AND l2.recorded_at <= ?" if known else ""
++                query = f"""SELECT p.model_version,p.event_id,p.event_time,p.probability,
++                    {features},l.arrival_time,l.label,l.revision
++                    FROM predictions p LEFT JOIN labels l ON l.model_version=p.model_version
++                    AND l.event_id=p.event_id AND l.revision=(SELECT MAX(l2.revision)
++                        FROM labels l2 WHERE l2.model_version=p.model_version
++                        AND l2.event_id=p.event_id AND l2.arrival_time <= ? {label_visibility})
++                    WHERE p.model_version=? AND p.event_time <= ?"""
++                parameters = [cutoff]
++                if known:
++                    parameters.append(known)
++                parameters.extend([model_version,cutoff])
++                if known:
++                    query += " AND p.recorded_at <= ?"
++                    parameters.append(known)
++                if chunk is not None:
++                    query += " AND p.event_id IN ("+",".join("?" for _ in chunk)+")"
++                    parameters.extend(chunk)
++                for row in self._db.execute(query,parameters):
++                    item=dict(row)
++                    item["features"]=json.loads(item.pop("features_json"))
++                    result.append(item)
++            return sorted(result,key=lambda r:(r["event_time"],r["event_id"]))
++        finally:
++            if own_transaction:
++                self._db.rollback()  # End the read snapshot, never commit another caller's work.
+--- original/src/queuelens/queue.py
++++ audited/src/queuelens/queue.py
+@@ -66,7 +66,7 @@
+ 
+     def _reconcile_labels(self,cutoff):
+         self._db.execute("""UPDATE review_jobs SET state='done',error='Completed by external label ingestion'
+-            WHERE state IN ('ready','leased') AND EXISTS (
++            WHERE state IN ('ready','leased','failed') AND EXISTS (
+             SELECT 1 FROM labels WHERE labels.model_version=review_jobs.model_version
+             AND labels.event_id=review_jobs.event_id AND labels.arrival_time<=?)""",(cutoff,))
+ 
+@@ -116,7 +116,15 @@
+                 return dict(created=False,state="done")
+             if job["lease_until"]<=_utc(now):
+                 raise EventConflict("Review lease has expired")
+-            created=self._record_label(LabelEvent(version,event_id,now,label))
++            existing=self._db.execute("""SELECT arrival_time,label,revision FROM labels
++                WHERE model_version=? AND event_id=? ORDER BY revision DESC LIMIT 1""",
++                (version,event_id)).fetchone()
++            if existing is not None:
++                if type(label) is not int or existing["label"]!=label or existing["arrival_time"]>_utc(now):
++                    raise EventConflict("External label conflicts with review completion")
++                created=False
++            else:
++                created=self._record_label(LabelEvent(version,event_id,now,label))
+             self._db.execute("UPDATE review_jobs SET state='done',error=NULL WHERE model_version=? AND event_id=?",
+                              (version,event_id))
+             return dict(created=created,state="done")
+--- original/src/queuelens/risk.py
++++ audited/src/queuelens/risk.py
+@@ -1,7 +1,7 @@
+ """Design-based binary error estimates for one complete allocator block."""
+ from dataclasses import dataclass
+ from collections import Counter, defaultdict
+-from math import isclose, sqrt
++from math import isclose, sqrt, isfinite
+ from statistics import variance
+ 
+ @dataclass(frozen=True)
+@@ -21,6 +21,11 @@
+     requests = list(requests)
+     if not rows or not requests:
+         raise ValueError("A populated block with positive review budget is required")
++    for row in rows:
++        if not isfinite(row["probability"]) or not 0 <= row["probability"] <= 1:
++            raise ValueError("Prediction probability must be finite and in [0,1]")
++        if row["label"] is not None and (type(row["label"]) is not int or row["label"] not in (0,1)):
++            raise ValueError("Observed label must be integer zero or one")
+     by_id = {r["event_id"]: r for r in rows}
+     if len(by_id) != len(rows) or len({r["model_version"] for r in rows}) != 1:
+         raise ValueError("Supply unique predictions for one model version")
+@@ -44,6 +49,8 @@
+         h = audit.stratum
+         if row is None or group(row) != h or not isclose(audit.inclusion_probability, counts[h]/sizes[h]):
+             raise ValueError("Audit record does not match the block design")
++        if row.get("revision") not in (None,1):
++            raise ValueError("Revised labels change the fixed-loss target; baseline inference is suspended")
+         weight = sizes[h] / (len(rows) * counts[h])
+         if row["label"] is None:
+             pending += 1
+@@ -56,4 +63,4 @@
+     if pending == 0 and all(counts[h] >= 2 or counts[h] == sizes[h] for h in sizes):
+         se = sqrt(sum((sizes[h]/len(rows))**2 * (1-counts[h]/sizes[h]) *
+                       variance(losses[h])/counts[h] for h in sizes if counts[h] < sizes[h]))
+-    return Risk(lower, lower + missing, pending, se)
++    return Risk(max(0.,min(1.,lower)), max(0.,min(1.,lower + missing)), pending, se)
+--- original/src/queuelens/rolling.py
++++ audited/src/queuelens/rolling.py
+@@ -1,16 +1,19 @@
+ """Fixed-window risk decisions across independent uniform audit draws."""
+ from math import isclose, log, sqrt
+ from .risk import estimate_risk
+-from .decision import Decision
++from .decision import Decision, decide
+ 
+-def decide_window(blocks, *, threshold=.3, alpha=.05, bound="hoeffding"):
+-    """Estimate population-weighted error across prespecified disjoint blocks.
++def decide_window(blocks, *, threshold=.3, alpha=.05, bound="hoeffding", assume_fixed_independent=False):
++    """Population-weighted bounds for disjoint uniform-sampled blocks.
+ 
+-    Requires independent uniform draws, fixed block populations and sample sizes.
+-    Hoeffding concentration holds for sampling without replacement in each block.
+-    Pending loss bounds contain the eventual sampled estimate throughout replay.
+-    For multiple windows allocate alpha across the prespecified window family.
++    Default: simultaneous per-block bounds combined by a union bound. Each block
++    must be fixed before its own honest draw. Later populations may depend on
++    previous reviews. The optional pooled baseline additionally assumes all
++    populations are fixed independently of every draw and draws are independent.
++    Neither option covers arbitrary repeated selection of new windows.
+     """
++    if type(assume_fixed_independent) is not bool:
++        raise ValueError("The fixed-independent contract must be explicit boolean")
+     if bound not in ("hoeffding", "kl"):
+         raise ValueError("Unknown bound")
+     if not 0 <= threshold <= 1 or not 0 < alpha < 1:
+@@ -21,10 +24,15 @@
+     total = sum(len(rows) for rows, _ in blocks)
+     lower = upper = concentration = 0.
+     identities = set()
++    population_ids = set()
+     random_seeds = set()
+     versions = set()
+     for rows, audits in blocks:
+         risk = estimate_risk(rows, audits)
++        keys={(r["model_version"],r["event_id"]) for r in rows}
++        if population_ids.intersection(keys):
++            raise ValueError("Window blocks must have disjoint population membership")
++        population_ids.update(keys)
+         if audits[0].policy != "uniform":
+             raise ValueError("Rolling estimator currently requires uniform samples")
+         if len(audits)<len(rows):
+@@ -43,6 +51,26 @@
+             concentration += share**2 / len(audits)
+     if len(versions) != 1:
+         raise ValueError("All blocks must use the same model version")
++    if bound=="kl":
++        fractions=[len(draw)/len(rows) for rows,draw in blocks]
++        if not all(isclose(f,fractions[0]) for f in fractions):
++            raise ValueError("KL bound requires equal sampling fractions across blocks")
++    if not assume_fixed_independent:
++        endpoints=[]
++        for rows,audits in blocks:
++            risk=estimate_risk(rows,audits)
++            if bound=="hoeffding":
++                interval=decide(rows,audits,threshold=threshold,alpha=alpha/len(blocks))
++                endpoints.append((interval.lower,interval.upper))
++            elif len(audits)==len(rows):
++                endpoints.append((risk.lower,risk.upper))
++            else:
++                target=log(2*len(blocks)/alpha)/len(audits)
++                endpoints.append((_endpoint(risk.lower,target,False),_endpoint(risk.upper,target,True)))
++        lower=sum(len(rows)/total*interval[0] for (rows,_),interval in zip(blocks,endpoints))
++        upper=sum(len(rows)/total*interval[1] for (rows,_),interval in zip(blocks,endpoints))
++        status="alert" if lower>threshold else "within_limit" if upper<=threshold else "insufficient_evidence"
++        return Decision(status,lower,upper)
+     margin = sqrt(concentration * log(2/alpha) / 2)
+     lower, upper = max(0., lower-margin), min(1., upper+margin)
+     if bound == "kl" and concentration > 0:
+--- original/src/queuelens/sampling.py
++++ audited/src/queuelens/sampling.py
+@@ -83,8 +83,10 @@
+     items = list(candidates)
+     if len({item.event_id for item in items}) != len(items):
+         raise ValueError("candidate event IDs must be unique within a block")
+-    if any(not item.event_id or item.predicted_class not in (0, 1) for item in items):
++    if any(not item.event_id or (type(item.predicted_class) is not int or item.predicted_class not in (0, 1)) for item in items):
+         raise ValueError("candidates need non-empty IDs and predicted class 0 or 1")
++    if type(budget) is not int or type(seed) is not int:
++        raise ValueError("budget and seed must be integers")
+     if budget < 0 or budget > len(items):
+         raise ValueError("budget must be between zero and candidate count")
+     if not items or budget == 0:
+@@ -94,6 +96,8 @@
+     for item in items:
+         key = f"predicted_class={item.predicted_class}" if policy == "balanced_prediction" else "all"
+         strata.setdefault(key, []).append(item)
++    if budget < len(strata):
++        raise ValueError("Budget cannot provide positive probability to every stratum; use uniform sampling")
+     quotas = _allocate(
+         {key: len(group) for key, group in strata.items()}, budget,
+         balanced=(policy == "balanced_prediction"),
+--- original/src/queuelens/schedule.py
++++ audited/src/queuelens/schedule.py
+@@ -3,6 +3,8 @@
+ from datetime import datetime, timezone
+ import json
+ import math
++from pathlib import Path
++from hashlib import sha256
+ from .eventlog import EventConflict, _utc
+ from .store import AuditStore
+ from .rolling import decide_window
+@@ -20,6 +22,13 @@
+                 check_index INTEGER NOT NULL, result TEXT NOT NULL,
+                 PRIMARY KEY(plan_id, check_index));
+         """)
++
++        for table in ("monitor_plans","monitor_results"):
++            for op in ("UPDATE","DELETE"):
++                self._db.execute(f"""CREATE TRIGGER IF NOT EXISTS {table}_no_{op.lower()}
++                    BEFORE {op} ON {table} BEGIN
++                    SELECT RAISE(ABORT,'Monitoring records are append-only'); END""")
++        self._db.commit()
+ 
+     def register_plan(self, plan_id, version, checks, threshold=.3, alpha=.05,
+                       bound="hoeffding"):
+@@ -41,7 +50,7 @@
+         if times != sorted(set(times)):
+             raise ValueError("Check times must be strictly increasing")
+         spec = json.dumps(dict(version=version,checks=normalized,threshold=threshold,
+-                               alpha=alpha,bound=bound),sort_keys=True)
++                               alpha=alpha,bound=bound,protocol_version=2),sort_keys=True)
+         try:
+             self._db.execute("BEGIN IMMEDIATE")
+             old = self._db.execute("SELECT specification FROM monitor_plans WHERE plan_id=?",
+@@ -55,10 +64,40 @@
+                     raise ValueError("Register a plan before its first scheduled check")
+                 target_ids=set()
+                 for block_id in {b for check in normalized for b in check["block_ids"]}:
+-                    block=self._db.execute("SELECT specification FROM audit_blocks WHERE model_version=? AND block_id=?",
++                    block=self._db.execute("SELECT * FROM audit_blocks WHERE model_version=? AND block_id=?",
+                                            (version,block_id)).fetchone()
+-                    if block:
+-                        target_ids.update(json.loads(block["specification"])[0])
++                    if block is None:
++                        raise ValueError("All target blocks must be frozen before registering a plan")
++                    target_ids.update(json.loads(block["specification"])[0])
++                for check in normalized:
++                    members=set()
++                    designs=[]
++                    for block_id in check["block_ids"]:
++                        block=self._db.execute("SELECT * FROM audit_blocks WHERE model_version=? AND block_id=?",
++                                               (version,block_id)).fetchone()
++                        if block["request_time"]>check["as_of"]:
++                            raise ValueError("A check cannot precede its batch request time")
++                        ids=set(json.loads(block["specification"])[0])
++                        if members.intersection(ids):
++                            raise ValueError("Plan window populations must be disjoint")
++                        members.update(ids)
++                        draw=json.loads(block["selections"])
++                        if not draw:
++                            raise ValueError("Plan batches require positive review budgets")
++                        designs.append((block,draw))
++                    if len(members)>10000:
++                        raise ValueError("A scheduled window may contain at most 10000 predictions")
++                    if len(designs)>1 and any(draw[0]["policy"]!="uniform" for _,draw in designs):
++                        raise ValueError("Multiple-batch checks require uniform draws")
++                    if bound=="kl":
++                        if any(draw[0]["policy"]!="uniform" for _,draw in designs):
++                            raise ValueError("KL checks require uniform draws")
++                        fractions=[len(draw)/len(json.loads(block["specification"])[0]) for block,draw in designs]
++                        if not all(math.isclose(f,fractions[0]) for f in fractions):
++                            raise ValueError("KL checks require equal sampling fractions")
++                    seeds=[draw[0]["seed"] for block,draw in designs if len(draw)<len(json.loads(block["specification"])[0])]
++                    if len(seeds)!=len(set(seeds)):
++                        raise ValueError("Plan window reuses a non-census random stream")
+                 target_ids=sorted(target_ids)
+                 for offset in range(0,len(target_ids),500):
+                     chunk=target_ids[offset:offset+500]
+@@ -75,6 +114,8 @@
+         return dict(plan_id=plan_id,checks=len(checks),alpha_per_check=alpha/len(checks))
+ 
+     def run_check(self, plan_id, index):
++        if type(index) is not int or index < 0:
++            raise ValueError("Check index must be a nonnegative integer")
+         try:
+             self._db.execute("BEGIN IMMEDIATE")
+             saved = self._db.execute("SELECT result FROM monitor_results WHERE plan_id=? AND check_index=?",
+@@ -89,10 +130,13 @@
+             spec = json.loads(plan[0])
+             if type(index) is not int or not 0 <= index < len(spec["checks"]):
+                 raise ValueError("Check index is outside the plan")
++            if spec.get("protocol_version") != 2:
++                raise ValueError("Legacy plan lacks an operational time contract; register a new plan")
+             check = spec["checks"][index]
+             if check["as_of"] > _utc(datetime.now(timezone.utc)):
+                 raise ValueError("Scheduled check is not due yet")
+-            blocks = [self.replay_block(spec["version"],b,datetime.fromisoformat(check["as_of"]),include_features=False)
++            blocks = [self.replay_block(spec["version"],b,datetime.fromisoformat(check["as_of"]),include_features=False,
++                                        knowledge_as_of=datetime.fromisoformat(check["as_of"]))
+                       for b in check["block_ids"]]
+             ids = [row["event_id"] for rows,_ in blocks for row in rows]
+             if len(ids)!=len(set(ids)):
+@@ -107,7 +151,14 @@
+                 decision = decide_window(blocks,threshold=spec["threshold"],
+                                          alpha=allowance,bound=spec["bound"])
+             result = dict(plan_id=plan_id,check_index=index,as_of=check["as_of"],
+-                          alpha=allowance,decision=asdict(decision))
++                          alpha=allowance,decision=asdict(decision),
++                          replay_mode="as_known_at_check",knowledge_as_of=check["as_of"],
++                          input_sha256=sha256(json.dumps(
++                              [dict(rows=rows,audits=[asdict(a) for a in draw]) for rows,draw in blocks],
++                              sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest(),
++                          implementation_hashes={name:sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
++                              for name in ("risk.py","decision.py","rolling.py","schedule.py","eventlog.py","store.py")},
++                          scope="Finite registered plan only; additional plans and exploratory windows are not jointly controlled")
+             self._db.execute("INSERT INTO monitor_results VALUES (?,?,?)",
+                              (plan_id,index,json.dumps(result)))
+             self._db.commit()
+--- original/src/queuelens/store.py
++++ audited/src/queuelens/store.py
+@@ -1,7 +1,7 @@
+ """Persist fixed audit blocks alongside the prediction event log."""
+ import json
+ from math import isfinite
+-from datetime import datetime, timedelta
++from datetime import datetime, timedelta, timezone
+ from .eventlog import EventLog, EventConflict, _utc
+ from .adaptive import GroupHistory, allocate_adaptive
+ from .sampling import Candidate, AuditSelection, allocate_audits
+@@ -13,11 +13,23 @@
+             model_version TEXT NOT NULL, block_id TEXT NOT NULL,
+             request_time TEXT NOT NULL, specification TEXT NOT NULL,
+             selections TEXT NOT NULL, PRIMARY KEY(model_version, block_id))""")
++        with self._db:
++            self._db.execute("BEGIN IMMEDIATE")
++            columns={r["name"] for r in self._db.execute("PRAGMA table_info(audit_blocks)")}
++            if "recorded_at" not in columns:
++                self._db.execute("ALTER TABLE audit_blocks ADD COLUMN recorded_at TEXT")
++                self._db.execute("UPDATE audit_blocks SET recorded_at=?",(_utc(datetime.now(timezone.utc)),))
++            for op in ("UPDATE","DELETE"):
++                self._db.execute(f"""CREATE TRIGGER IF NOT EXISTS audit_blocks_no_{op.lower()}
++                    BEFORE {op} ON audit_blocks BEGIN
++                    SELECT RAISE(ABORT,'Audit designs are append-only'); END""")
+         self._db.commit()
+ 
+     def create_block(self, version, block_id, event_ids, request_time, budget,
+                      policy="uniform", seed=0):
+         """Freeze membership and sample transactionally. Identical retries reuse draw."""
++        if type(budget) is not int or budget < 1 or type(seed) is not int:
++            raise ValueError("Positive integer budget and integer seed required")
+         event_ids = sorted(event_ids)
+         if not event_ids or len(event_ids) != len(set(event_ids)):
+             raise ValueError("Block requires distinct prediction IDs")
+@@ -37,22 +49,30 @@
+                 visible = {row["event_id"]: row for row in self.replay(version, request_time,event_ids,include_features=False)}
+                 if any(event_id not in visible for event_id in event_ids):
+                     raise ValueError("All block predictions must exist by request time")
++                self._reject_known_outcomes(version,event_ids)
+                 if any(row["label"] is not None for row in visible.values()):
+                     raise ValueError("Audit design must be fixed before block labels arrive")
+                 selections = allocate_audits(
+                     [Candidate(event_id, int(visible[event_id]["probability"] >= .5))
+                      for event_id in event_ids],
+                     budget, block_id=block_id, policy=policy, seed=seed)
+-                self._db.execute("INSERT INTO audit_blocks VALUES (?,?,?,?,?)",
++                self._db.execute("INSERT INTO audit_blocks (model_version,block_id,request_time,specification,selections,recorded_at) VALUES (?,?,?,?,?,?)",
+                     (version, block_id, timestamp, specification,
+-                     json.dumps([item.__dict__ for item in selections])))
++                     json.dumps([item.__dict__ for item in selections]),_utc(datetime.now(timezone.utc))))
+             self._db.commit()
+             return selections
+         except Exception:
+             self._db.rollback()
+             raise
+ 
+-    def replay_block(self, version, block_id, as_of: datetime, include_features=True):
++    def _reject_known_outcomes(self,version,ids):
++        for offset in range(0,len(ids),500):
++            chunk=ids[offset:offset+500]
++            query="SELECT 1 FROM labels WHERE model_version=? AND event_id IN ("+",".join("?" for _ in chunk)+") LIMIT 1"
++            if self._db.execute(query,[version,*chunk]).fetchone():
++                raise ValueError("Cannot choose a new draw after any target label has been ingested")
++
++    def replay_block(self, version, block_id, as_of: datetime, include_features=True, *, knowledge_as_of=None):
+         block = self._db.execute(
+             "SELECT * FROM audit_blocks WHERE model_version=? AND block_id=?",
+             (version, block_id)).fetchone()
+@@ -60,8 +80,12 @@
+             raise KeyError("Unknown audit block")
+         if _utc(as_of) < block["request_time"]:
+             raise ValueError("Audit block had not been requested at as_of time")
++        if knowledge_as_of is not None and block["recorded_at"] > _utc(knowledge_as_of):
++            raise ValueError("Audit block was not recorded by the knowledge cutoff")
+         members = set(json.loads(block["specification"])[0])
+-        rows = self.replay(version,as_of,members,include_features=include_features)
++        rows = self.replay(version,as_of,members,include_features=include_features,knowledge_as_of=knowledge_as_of)
++        if len(rows)!=len(members):
++            raise ValueError("Complete fixed population is not visible at this cutoff")
+         return rows, [AuditSelection(**item) for item in json.loads(block["selections"])]
+ 
+ 
+@@ -89,6 +113,7 @@
+                     raise EventConflict("Adaptive block design differs from saved design")
+                 self._db.commit()
+                 return [AuditSelection(**item) for item in json.loads(old["selections"])]
++            self._reject_known_outcomes(version,ids)
+             current = {r["event_id"]:r for r in self.replay(version,request_time,ids,include_features=False)}
+             if any(i not in current or current[i]["label"] is not None for i in ids):
+                 raise ValueError("Current predictions must exist and have no visible labels")
+@@ -126,8 +151,8 @@
+             snapshot = json.dumps(dict(counts=counts,source_event_ids=used,
+                                       cutoff=timestamp,horizon_seconds=horizon_seconds,history_weight=history_weight))
+             self._db.execute("INSERT INTO adaptive_history VALUES (?,?,?)",(version,block_id,snapshot))
+-            self._db.execute("INSERT INTO audit_blocks VALUES (?,?,?,?,?)",
+-                             (version,block_id,timestamp,spec,json.dumps([a.__dict__ for a in draw])))
++            self._db.execute("INSERT INTO audit_blocks (model_version,block_id,request_time,specification,selections,recorded_at) VALUES (?,?,?,?,?,?)",
++                             (version,block_id,timestamp,spec,json.dumps([a.__dict__ for a in draw]),_utc(datetime.now(timezone.utc))))
+             self._db.commit()
+             return draw
+         except Exception:
+--- original/src/queuelens/web/index.html
++++ audited/src/queuelens/web/index.html
+@@ -7,7 +7,7 @@
+ <header><strong>QueueLens</strong><a href="/docs">API reference</a></header>
+ <main><details class="panel"><summary>API access</summary>
+ <form id="api-access"><label>API token, if enabled on the server<input name="token" type="password" autocomplete="off"></label><button>Use token in this tab</button></form>
+-<p id="api-access-status" role="status"></p></details><h1>Review monitoring</h1><p>Replay a saved batch using the labels available at a chosen time.</p>
++<p id="api-access-status" role="status"></p></details><h1>Review monitoring</h1><p>Retrospective event-time view. Imported timestamps reconstruct events and do not establish what the service knew then. Scheduled plans use ingestion-time cutoffs.</p>
+ <details class="panel"><summary>Import predictions from CSV</summary>
+ <p>Required columns are model_version, event_id, event_time and probability. Timestamps must include a timezone. Limit 10,000 rows and 5 MB.</p>
+ <form id="csv-import"><label>Prediction file<input type="file" name="file" accept=".csv,text/csv" required></label><button>Import predictions</button></form>
+@@ -69,10 +69,10 @@
+ <progress id="completion" max="100" value="0" aria-label="Review completion"></progress><p id="coverage"></p>
+ <button type="button" id="load-diagnostics">Explain incident evidence</button><p id="diagnostics" role="status"></p>
+ <button type="button" id="load-signals">Check reviewed-error changes</button><p id="signals" role="status"></p>
+-<p id="scope">Bounds use a 5% error allowance for this selected window. Repeated window selection requires a separate error allocation.</p>
++<p id="scope">Bounds use a 5% allowance for this fixed population and draw. Rechecking its immutable pending outcomes is covered by the same completion envelope. Selecting new windows, correcting labels or creating additional plans needs separate justification.</p>
+ </section>
+ <details class="panel"><summary>Create a monitoring plan</summary>
+-<p>Register before recording labels for the target batches. Check times use UTC. The total error allowance is divided equally across the checks.</p>
++<p>Create every target batch first, then register before recording any of their labels. Check times use UTC. The total error allowance is divided equally across the checks.</p>
+ <form id="create-plan">
+ <label>Plan ID<input name="plan_id" required></label>
+ <label>Model version<input name="model_version" required></label>
+@@ -106,10 +106,21 @@
+ });
+ 
+ const form=document.querySelector('#query');
++let queryGeneration=0;
++function invalidateQuery(){
++ queryGeneration++;
++ document.querySelector('#result').hidden=true;
++ document.querySelector('#diagnostics').textContent='';
++ document.querySelector('#signals').textContent='';
++}
++form.addEventListener('input',invalidateQuery);
++form.addEventListener('change',invalidateQuery);
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
++ const generation=++queryGeneration;
+  const button=document.querySelector('#submit'), error=document.querySelector('#error'), result=document.querySelector('#result');
+  button.disabled=true;error.textContent='';result.hidden=true;
++ document.querySelector('#diagnostics').textContent='';document.querySelector('#signals').textContent='';
+  try{
+   const data=new FormData(form),time=data.get('time');
+ 
+@@ -129,6 +140,7 @@
+   }
+   const value=await response.json();
+   if(!response.ok)throw new Error(typeof value.detail==='string'?value.detail:JSON.stringify(value.detail));
++  if(generation!==queryGeneration)return;
+   const decision=value.decision,risk=value.risk;
+   const descriptions={
+    alert:['Above threshold','The lower error bound exceeds the chosen threshold.'],
+@@ -202,6 +214,7 @@
+ });
+ 
+ document.querySelector('#load-signals').addEventListener('click',async()=>{
++ const generation=queryGeneration;
+  const button=document.querySelector('#load-signals'),target=document.querySelector('#signals');
+  button.disabled=true;
+  try{
+@@ -212,6 +225,7 @@
+     as_of:data.get('time')+'Z'})});
+   const result=await response.json();
+   if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
++  if(generation!==queryGeneration)return;
+   target.textContent=result.signals.length+' ADWIN change signals across '+result.reviews_seen+
+    ' returned reviews. Selection and review delays can affect this signal.';
+  }catch(error){target.textContent=error.message;}
+@@ -338,6 +352,7 @@
+  finally{button.disabled=false;}
+ });
+ document.querySelector('#load-diagnostics').addEventListener('click',async()=>{
++ const generation=queryGeneration;
+  const button=document.querySelector('#load-diagnostics');button.disabled=true;
+  try{
+   const data=new FormData(document.querySelector('#query'));
+@@ -346,6 +361,7 @@
+     as_of:data.get('time')+'Z',threshold:Number(data.get('threshold'))/100})});
+   const result=await response.json();
+   if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
++  if(generation!==queryGeneration)return;
+   document.querySelector('#diagnostics').textContent=result.assessment.replaceAll('_',' ')+
+    '. '+result.returned+' reviews received; '+result.pending+' pending. '+result.causal_conclusion;
+  }catch(error){document.querySelector('#diagnostics').textContent=error.message;}
+--- original/tests/test_plan_history.py
++++ audited/tests/test_plan_history.py
+@@ -13,6 +13,8 @@
+                 store.record_prediction(PredictionEvent("v","old",now,.1,{}))
+                 store.create_block("v","old-batch",["old"],now,1)
+                 store.record_label(LabelEvent("v","old",now,1))
++                store.record_prediction(PredictionEvent("v","new",now,.1,{}))
++                store.create_block("v","future-batch",["new"],now,1)
+                 result=store.register_plan("new-plan","v",[dict(as_of=check_time,block_ids=["future-batch"])])
+                 self.assertEqual(result["checks"],1)
+                 with self.assertRaises(ValueError):

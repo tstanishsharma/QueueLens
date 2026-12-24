@@ -1,0 +1,177 @@
+{
+  "scope": "Retrieved metadata and hashes, with methodological review in PHASE_1_DESIGN.md; no claim of exhaustive prior-art clearance",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2403.03208",
+      "metadata": {
+        "citation_title": [
+          "Active Statistical Inference"
+        ],
+        "citation_author": [
+          "Zrnic, Tijana",
+          "Cand\u00e8s, Emmanuel J."
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2024/03/05"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "7dfc187ab46a004702ddc68472a15acf7417ba1237c06a8000c3c18bb62250d7",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2601.22326",
+      "metadata": {
+        "citation_title": [
+          "Label-Efficient Monitoring of Classification Models via Stratified Importance Sampling"
+        ],
+        "citation_author": [
+          "Marsigli, Lupo",
+          "de Haro, Angel Lopez"
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2026/01/29"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "2ea2e6df448ea83cfbf10e3ef0e498c7305a357555e2e7f94cfbfba848767dda",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.08578",
+      "metadata": {
+        "citation_title": [
+          "Drift-to-Action Controllers: Budgeted Interventions with Online Risk Certificates"
+        ],
+        "citation_author": [
+          "Lamaakal, Ismail",
+          "Yahyati, Chaymae",
+          "Makkaoui, Khalid El",
+          "Ouahbi, Ibrahim",
+          "Maleh, Yassine"
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2026/03/09"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "e72d0e4c36f6eaae03bee4c9e069ee8b9b0a747bb2a0c1f3cb785b6a75f8e7aa",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.34681",
+      "metadata": {
+        "citation_title": [
+          "Pro-Active Inference"
+        ],
+        "citation_author": [
+          "Wu, Skyler",
+          "Nair, Yash",
+          "Maechler, Antoine",
+          "Cand\u00e8s, Emmanuel J."
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2026/10/26"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "b6a3d150a962a126d7f93ab11dba6677d584a60c644c5ff951759147f2497e63",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/1810.08240",
+      "metadata": {
+        "citation_title": [
+          "Time-uniform, nonparametric, nonasymptotic confidence sequences"
+        ],
+        "citation_author": [
+          "Howard, Steven R.",
+          "Ramdas, Aaditya",
+          "McAuliffe, Jon",
+          "Sekhon, Jasjeet"
+        ],
+        "citation_doi": [
+          "10.1214/20-AOS1991"
+        ],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2018/10/18"
+        ]
+      },
+      "journal_reference": "Ann. Statist. 49(2): 1055-1080 (April 2021)",
+      "retrieved_sha256": "1e487e281c78a4642815c67087460553c0127bc1ca32642fcec14cef4da2c509",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.09686",
+      "metadata": {
+        "citation_title": [
+          "Estimating means of bounded random variables by betting"
+        ],
+        "citation_author": [
+          "Waudby-Smith, Ian",
+          "Ramdas, Aaditya"
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2020/10/19"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "5eea40a3cc3b3a995c838d2dc14f1bdb338461f4d24c1b8c0666e0f2a9c709ca",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2301.09633",
+      "metadata": {
+        "citation_title": [
+          "Prediction-Powered Inference"
+        ],
+        "citation_author": [
+          "Angelopoulos, Anastasios N.",
+          "Bates, Stephen",
+          "Fannjiang, Clara",
+          "Jordan, Michael I.",
+          "Zrnic, Tijana"
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2023/01/23"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "03a457a2bb906d78aeca4a61aae40b56c633814265df1a97b3f06276c4cf2bef",
+      "error": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2110.06177",
+      "metadata": {
+        "citation_title": [
+          "Tracking the risk of a deployed model and detecting harmful distribution shifts"
+        ],
+        "citation_author": [
+          "Podkopaev, Aleksandr",
+          "Ramdas, Aaditya"
+        ],
+        "citation_doi": [],
+        "citation_journal_title": [],
+        "citation_date": [
+          "2021/10/12"
+        ]
+      },
+      "journal_reference": "",
+      "retrieved_sha256": "57afecbf61138b9edf9655012b99ae40eae00aca7851a9b0a45ee2d54f91661c",
+      "error": null
+    }
+  ]
+}

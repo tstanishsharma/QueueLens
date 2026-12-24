@@ -1,0 +1,53 @@
+{
+  "breakpoints": {
+    "dark-375": {
+      "scroll": 375,
+      "viewport": 375
+    },
+    "dark-768": {
+      "scroll": 768,
+      "viewport": 768
+    },
+    "dark-1024": {
+      "scroll": 1024,
+      "viewport": 1024
+    },
+    "dark-1440": {
+      "scroll": 1440,
+      "viewport": 1440
+    },
+    "light-375": {
+      "scroll": 375,
+      "viewport": 375
+    },
+    "light-768": {
+      "scroll": 768,
+      "viewport": 768
+    },
+    "light-1024": {
+      "scroll": 1024,
+      "viewport": 1024
+    },
+    "light-1440": {
+      "scroll": 1440,
+      "viewport": 1440
+    }
+  },
+  "accessibility": {
+    "dark": [],
+    "light": [],
+    "connection_dialog": []
+  },
+  "checks": [
+    "Dark/light themes, persistence, 4 widths, no horizontal page overflow",
+    "240/72px sidebar, mobile focus-trapped drawer, Escape and navigation",
+    "Keyboard search, table sorting/pagination/filtering, scoped CSV export, cohort details",
+    "Notification acknowledgement, profile dialog and refresh",
+    "Date presets/custom range and empty states in every data section",
+    "Error/loading states, authenticated live protocol and scientific replay",
+    "Malformed API payload fails gracefully without a render crash"
+  ],
+  "javascript_errors": [],
+  "read_only_ledger": true,
+  "passed": true
+}

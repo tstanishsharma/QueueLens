@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queuelens"
+version = "0.4.0"
+description = "Local monitoring of classifier error under delayed sampled feedback"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.141.1",
+    "pydantic==2.13.4",
+    "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+ml = ["river==0.27.0", "numpy==2.5.5", "scipy==1.18.1", "narwhals==2.31.0"]
+verify = ["httpx>=0.28,<1"]
+
+[project.scripts]
+queuelens = "queuelens.launch:main"
+queuelens-worker = "queuelens.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+queuelens = ["web/*.html", "web/dashboard/*.html", "web/dashboard/*.svg", "web/dashboard/*.txt", "web/dashboard/assets/*"]

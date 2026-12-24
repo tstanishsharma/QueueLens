@@ -1,0 +1,26 @@
+[
+  {
+    "policy": "adaptive",
+    "learn_from_reviews": false,
+    "requested": 200,
+    "labels_received": 200,
+    "review_training_updates": 0,
+    "peak_pending": 20,
+    "error_before_reversal": 0.012,
+    "error_after_reversal": 0.988,
+    "warmup_examples": 2000,
+    "evaluation_predictions": 1000
+  },
+  {
+    "policy": "adaptive",
+    "learn_from_reviews": true,
+    "requested": 200,
+    "labels_received": 200,
+    "review_training_updates": 200,
+    "peak_pending": 20,
+    "error_before_reversal": 0.012,
+    "error_after_reversal": 0.982,
+    "warmup_examples": 2000,
+    "evaluation_predictions": 1000
+  }
+]

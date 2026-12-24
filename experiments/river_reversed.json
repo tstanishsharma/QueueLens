@@ -1,0 +1,80 @@
+{
+  "model_version": "river-sea-reversed",
+  "predictions": 2000,
+  "reviews": 200,
+  "warmup": 2000,
+  "seed": 77,
+  "reverse_after_block": 5,
+  "blocks": [
+    {
+      "block": 0,
+      "oracle_error": 0.015,
+      "lower": 0.0,
+      "upper": 0.2588655508930523,
+      "status": "within_limit"
+    },
+    {
+      "block": 1,
+      "oracle_error": 0.015,
+      "lower": 0.0,
+      "upper": 0.13910834066826522,
+      "status": "within_limit"
+    },
+    {
+      "block": 2,
+      "oracle_error": 0.015,
+      "lower": 1.5471417489391665e-05,
+      "upper": 0.1434491566916835,
+      "status": "within_limit"
+    },
+    {
+      "block": 3,
+      "oracle_error": 0.015,
+      "lower": 1.157919952257962e-05,
+      "upper": 0.10941934997617059,
+      "status": "within_limit"
+    },
+    {
+      "block": 4,
+      "oracle_error": 0.0,
+      "lower": 9.25171092226607e-06,
+      "upper": 0.0884297095571413,
+      "status": "within_limit"
+    },
+    {
+      "block": 5,
+      "oracle_error": 0.99,
+      "lower": 0.09448003627511523,
+      "upper": 0.37010242868085685,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 6,
+      "oracle_error": 0.99,
+      "lower": 0.25158132742514083,
+      "upper": 0.5822894556791396,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 7,
+      "oracle_error": 0.99,
+      "lower": 0.4275728006071454,
+      "upper": 0.7570158899796819,
+      "status": "alert"
+    },
+    {
+      "block": 8,
+      "oracle_error": 0.995,
+      "lower": 0.6415074446298781,
+      "upper": 0.9123863324849639,
+      "status": "alert"
+    },
+    {
+      "block": 9,
+      "oracle_error": 0.995,
+      "lower": 0.9115702904428595,
+      "upper": 0.9999907482890777,
+      "status": "alert"
+    }
+  ]
+}

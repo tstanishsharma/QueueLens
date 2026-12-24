@@ -1,0 +1,32 @@
+{
+  "version": "0.2.1",
+  "stage": "Phase 0 repaired baseline; Phase 1 design awaiting approval; Phases 2 and 3 not executed",
+  "verified_at": "2026-12-24T17:37:09.210110+00:00",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "original_zip_sha256": "53fe60d0f7d05264737b3c49ec0a476ab9da4dc4943170c5cb64130f832d6e3e",
+  "original_files_inventoried": 115,
+  "original_tests_passed": 16,
+  "current_tests_passed": 43,
+  "api_integration": "passed",
+  "live_api_worker_report": "passed",
+  "authenticated_chromium_workflow": "passed, including query invalidation and mobile width",
+  "exact_baseline_enumeration": {
+    "populations": 64,
+    "draws": 576,
+    "pending_cases": 9216,
+    "result": "passed"
+  },
+  "wheel": {
+    "filename": "queuelens-0.2.1-py3-none-any.whl",
+    "sha256": "d52e2c160967bcaaed3d19436ccf3d1b8e018572bb5b496aeb05d81ff6a8daa7",
+    "verification": "source/assets match; separate target installation serves health/dashboard/OpenAPI"
+  },
+  "native_windows": "not executed",
+  "repaired_docker_image": "not built in this pass",
+  "github_ci": "not executed",
+  "new_mechanism": "design only; not built or statistically validated",
+  "new_dataset_benchmarks": "none",
+  "historical_results": "retained as historical; not regenerated with repaired logic",
+  "novelty": "unverified; broad ingredients and closely related systems already exist"
+}

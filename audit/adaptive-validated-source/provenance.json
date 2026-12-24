@@ -1,0 +1,15 @@
+{
+  "scope": "Exact inference/admission/acquisition source for the last 100 adaptive validation runs, before assumption-display metadata enrichment",
+  "hashes": {
+    "config.py": "bd5c2036d47f54b2887479c8a19a2d0738cf625b0cef91d2f4579be29efaf046",
+    "ledger.py": "b4a7208fe739eff738c712b2d41a1da2c6f305c5285207fed8d49557eea3b24d",
+    "anytime.py": "763381097de4f0ee3e419e0dcd8e603a230dafb91843677554d9ff3b8e9d4cd1",
+    "delay_certificate.py": "d6196c33a6955c0628581c4d97e4b2f5fc9a5c0f8542eac59bb904af6a603335",
+    "allocation.py": "4504f4aca674d22b2445374661db4fd38e6b8a3e4c3e26fa05d89ddba4f52514",
+    "censoring.py": "033ce7b334c3a9161422c927c586998c0d944525d1833193b9e7765f0dba7305",
+    "engine.py": "6b69e9d7476371cf73408fb2847916bab595189d56b8058fbc3498b80c505a2d",
+    "eventlog.py": "fa99329296dca0779a1486288ab86ba88bfea24009b8fb37b5444e4777778e74",
+    "queue.py": "4f60844c534895cee7d8357c27e5e1d3664cb0ee037413f3a483229dcbc010bf",
+    "store.py": "a5e75f89363f71a61c791d9a70fe1e4a5a4b6363ff559429413987bf5cb1833a"
+  }
+}

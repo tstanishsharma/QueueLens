@@ -1,0 +1,62 @@
+{
+  "scenario": {
+    "name": "false_rate_model",
+    "seed": 991,
+    "population": 600,
+    "budget": 600,
+    "cohorts": 1,
+    "looks": 3,
+    "initial_error": 0.8,
+    "later_error": 0.65,
+    "delay": "misspecified",
+    "correct_rate": 0.22314355131420976,
+    "error_rate": 10,
+    "response_contract": "conditionally_independent",
+    "known_rates": true,
+    "gamma": null,
+    "adaptive_allocation": false,
+    "arrival_model": true,
+    "anytime": true,
+    "correction": true
+  },
+  "all_intervals_cover": false,
+  "any_wrong_decision": true,
+  "replays": true,
+  "review_spend": 600,
+  "decisions": [
+    {
+      "cohort": "0",
+      "look": 1,
+      "true_error": 0.7833333333333333,
+      "lower": 0.0,
+      "upper": 0.005000000000000002,
+      "status": "within_limit",
+      "pending": 470,
+      "mode": "delay_sensitivity",
+      "covered": false
+    },
+    {
+      "cohort": "0",
+      "look": 2,
+      "true_error": 0.7833333333333333,
+      "lower": 0.0,
+      "upper": 1.0,
+      "status": "assumption_conflict",
+      "pending": 470,
+      "mode": "delay_sensitivity",
+      "covered": true
+    },
+    {
+      "cohort": "0",
+      "look": 3,
+      "true_error": 0.7833333333333333,
+      "lower": 0.0,
+      "upper": 1.0,
+      "status": "assumption_conflict",
+      "pending": 470,
+      "mode": "delay_sensitivity",
+      "covered": true
+    }
+  ],
+  "assumptions_intentionally_violated": true
+}

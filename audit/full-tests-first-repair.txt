@@ -1,0 +1,50 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_optional_token (test_access.AccessChecks.test_optional_token) ... ok
+test_adaptive_current_future_label_cannot_leak (test_audit_regressions.AuditRegressions.test_adaptive_current_future_label_cannot_leak) ... ok
+test_already_ingested_future_label_cannot_be_used_to_choose_a_draw (test_audit_regressions.AuditRegressions.test_already_ingested_future_label_cannot_be_used_to_choose_a_draw) ... ok
+test_cached_check_still_validates_index_type (test_audit_regressions.AuditRegressions.test_cached_check_still_validates_index_type) ... ok
+test_consistent_out_of_order_revision_ingestion_allowed (test_audit_regressions.AuditRegressions.test_consistent_out_of_order_revision_ingestion_allowed) ... ok
+test_contradictory_revision_time_order_rejected (test_audit_regressions.AuditRegressions.test_contradictory_revision_time_order_rejected) ... ok
+test_diagnostics_checks_population_overlap_not_just_selected_ids (test_audit_regressions.AuditRegressions.test_diagnostics_checks_population_overlap_not_just_selected_ids) ... ok
+test_due_plan_excludes_labels_imported_after_check_time (test_audit_regressions.AuditRegressions.test_due_plan_excludes_labels_imported_after_check_time) ... ok
+test_event_rows_are_append_only_through_sql (test_audit_regressions.AuditRegressions.test_event_rows_are_append_only_through_sql) ... ok
+test_ingestion_cutoff_survives_reopen_and_backdated_import (test_audit_regressions.AuditRegressions.test_ingestion_cutoff_survives_reopen_and_backdated_import) ... ok
+test_plan_cannot_refer_to_unfrozen_future_population (test_audit_regressions.AuditRegressions.test_plan_cannot_refer_to_unfrozen_future_population) ... ok
+test_population_overlap_rejected_by_math_layer (test_audit_regressions.AuditRegressions.test_population_overlap_rejected_by_math_layer) ... ok
+test_revised_label_cannot_silently_change_confidence_target (test_audit_regressions.AuditRegressions.test_revised_label_cannot_silently_change_confidence_target) ... ok
+test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) ... ok
+test_sampling_validation_has_no_bool_or_float_integer_coercion (test_audit_regressions.AuditRegressions.test_sampling_validation_has_no_bool_or_float_integer_coercion) ... ok
+test_stratified_tiny_budget_cannot_persist_zero_support (test_audit_regressions.AuditRegressions.test_stratified_tiny_budget_cannot_persist_zero_support) ... ok
+test_zero_and_fractional_budgets_rejected_before_persistence (test_audit_regressions.AuditRegressions.test_zero_and_fractional_budgets_rejected_before_persistence) ... ok
+test_pending_high_and_low_evidence (test_diagnostics.EvidenceChecks.test_pending_high_and_low_evidence) ... ok
+test_concurrent_retries_insert_once (test_imports.ImportChecks.test_concurrent_retries_insert_once) ... ok
+test_csv_invalid_probability_leaves_no_partial_insert (test_imports.ImportChecks.test_csv_invalid_probability_leaves_no_partial_insert) ... ok
+test_invalid_label_type_and_time_are_rejected (test_imports.ImportChecks.test_invalid_label_type_and_time_are_rejected) ... ok
+test_label_csv_rolls_back_unknown_id (test_imports.ImportChecks.test_label_csv_rolls_back_unknown_id) ... ok
+test_prediction_batch_rolls_back_conflict (test_imports.ImportChecks.test_prediction_batch_rolls_back_conflict) ... ok
+test_past_labels_allow_future_plan_but_target_labels_are_rejected (test_plan_history.PlanHistoryChecks.test_past_labels_allow_future_plan_but_target_labels_are_rejected) ... ERROR
+test_capacity_and_atomic_admission (test_queue.QueueChecks.test_capacity_and_atomic_admission) ... ok
+test_claim_is_exclusive_and_completion_is_idempotent (test_queue.QueueChecks.test_claim_is_exclusive_and_completion_is_idempotent) ... ok
+test_earlier_deadline_precedes_priority (test_queue.QueueChecks.test_earlier_deadline_precedes_priority) ... ok
+test_external_label_releases_capacity (test_queue.QueueChecks.test_external_label_releases_capacity) ... ok
+test_lease_recovery_rejects_stale_owner (test_queue.QueueChecks.test_lease_recovery_rejects_stale_owner) ... ok
+test_retries_after_deadline_reuse_existing_jobs (test_queue.QueueChecks.test_retries_after_deadline_reuse_existing_jobs) ... ok
+test_filtered_chunked_replay_preserves_revisions_and_omits_features (test_replay.ReplayChecks.test_filtered_chunked_replay_preserves_revisions_and_omits_features) ... ok
+test_rolling_rejects_reused_non_census_seed (test_replay.ReplayChecks.test_rolling_rejects_reused_non_census_seed) ... ok
+
+======================================================================
+ERROR: test_past_labels_allow_future_plan_but_target_labels_are_rejected (test_plan_history.PlanHistoryChecks.test_past_labels_allow_future_plan_but_target_labels_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_plan_history.py", line 16, in test_past_labels_allow_future_plan_but_target_labels_are_rejected
+    result=store.register_plan("new-plan","v",[dict(as_of=check_time,block_ids=["future-batch"])])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/QueueLens-audit/src/queuelens/schedule.py", line 68, in register_plan
+    raise ValueError("All target blocks must be frozen before registering a plan")
+ValueError: All target blocks must be frozen before registering a plan
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.931s
+
+FAILED (errors=1)

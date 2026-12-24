@@ -1,0 +1,9 @@
+stable uniform MSE 0.00895 pending width 0.096
+stable balanced_prediction MSE 0.00813 pending width 0.101
+stable adaptive MSE 0.00597 pending width 0.098
+history_reversal uniform MSE 0.00957 pending width 0.096
+history_reversal balanced_prediction MSE 0.00688 pending width 0.101
+history_reversal adaptive MSE 0.01093 pending width 0.098
+slow_high_error uniform MSE 0.00895 pending width 0.448
+slow_high_error balanced_prediction MSE 0.00813 pending width 0.446
+slow_high_error adaptive MSE 0.00821 pending width 0.447

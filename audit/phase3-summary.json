@@ -1,0 +1,11 @@
+{
+  "valid_assumption_runs": 1100,
+  "issued_looks": 9800,
+  "runs_with_any_miscoverage": 0,
+  "runs_with_false_alert": 0,
+  "runs_with_false_within_limit": 0,
+  "abstentions": 8275,
+  "scenarios": 11,
+  "caveat": "Conditional simulation checks, not a general guarantee or power benchmark. Per-scenario 100-run upper95 endpoints are pointwise, not simultaneous across scenarios.",
+  "source_note": "First 1000 runs used the archived phase3-validated-source. The final 100 adaptive-policy runs use the refined acquisition tie-break. Certificate mathematics and chronology were unchanged."
+}

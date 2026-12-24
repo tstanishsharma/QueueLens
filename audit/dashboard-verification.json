@@ -1,0 +1,71 @@
+{
+  "version": "0.4.0",
+  "completed_at": "2026-12-24T18:54:08.886106+00:00",
+  "scope": "Dashboard redesign and read-only API adapter",
+  "python_tests": {
+    "passed": 88
+  },
+  "frontend_build": "passed",
+  "browser": {
+    "breakpoints": {
+      "dark-375": {
+        "scroll": 375,
+        "viewport": 375
+      },
+      "dark-768": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "dark-1024": {
+        "scroll": 1024,
+        "viewport": 1024
+      },
+      "dark-1440": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "light-375": {
+        "scroll": 375,
+        "viewport": 375
+      },
+      "light-768": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "light-1024": {
+        "scroll": 1024,
+        "viewport": 1024
+      },
+      "light-1440": {
+        "scroll": 1440,
+        "viewport": 1440
+      }
+    },
+    "accessibility": {
+      "dark": [],
+      "light": [],
+      "connection_dialog": []
+    },
+    "checks": [
+      "Dark/light themes, persistence, 4 widths, no horizontal page overflow",
+      "240/72px sidebar, mobile focus-trapped drawer, Escape and navigation",
+      "Keyboard search, table sorting/pagination/filtering, scoped CSV export, cohort details",
+      "Notification acknowledgement, profile dialog and refresh",
+      "Date presets/custom range and empty states in every data section",
+      "Error/loading states, authenticated live protocol and scientific replay",
+      "Malformed API payload fails gracefully without a render crash"
+    ],
+    "javascript_errors": [],
+    "read_only_ledger": true,
+    "passed": true
+  },
+  "npm_audit_vulnerabilities": 0,
+  "installed_wheel": "passed; all compiled assets byte-checked and dashboard/tools/API/notices served",
+  "scientific_engine": "11 core modules unchanged byte-for-byte from 0.3.0",
+  "previous_research_verification": "audit/research-verification.json; historical 0.3.0 results, not rerun for this UI release",
+  "limits": [
+    "Automated accessibility checks are not a complete WCAG certification",
+    "Demo data is illustrative; connect API for saved protocol data",
+    "No new statistical validity or production deployment claim"
+  ]
+}

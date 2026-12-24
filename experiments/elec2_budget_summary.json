@@ -1,0 +1,24 @@
+[
+  {
+    "review_fraction": 0.1,
+    "total_reviews": 200,
+    "decisions": {
+      "insufficient_evidence": 10
+    }
+  },
+  {
+    "review_fraction": 0.2,
+    "total_reviews": 400,
+    "decisions": {
+      "insufficient_evidence": 10
+    }
+  },
+  {
+    "review_fraction": 0.5,
+    "total_reviews": 1000,
+    "decisions": {
+      "insufficient_evidence": 7,
+      "alert": 3
+    }
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "model_version": "river-elec2-stable-no-date-skip10000-budget40",
+  "predictions": 2000,
+  "reviews": 400,
+  "warmup": 2000,
+  "seed": 77,
+  "skip_after_warmup": 10000,
+  "dataset": "elec2",
+  "drop_date": true,
+  "reverse_after_block": null,
+  "blocks": [
+    {
+      "block": 0,
+      "oracle_error": 0.41,
+      "majority_baseline_error": 0.455,
+      "predicted_positive_fraction": 0.045,
+      "true_positive_fraction": 0.455,
+      "min_probability": 0.04785695878835794,
+      "max_probability": 0.7594394932230959,
+      "lower": 0.22546896491243812,
+      "upper": 0.7336644498835392,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 1,
+      "oracle_error": 0.44,
+      "majority_baseline_error": 0.45,
+      "predicted_positive_fraction": 0.01,
+      "true_positive_fraction": 0.45,
+      "min_probability": 0.09535988347024524,
+      "max_probability": 0.5090926194992454,
+      "lower": 0.25839416259854575,
+      "upper": 0.6285403154773819,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 2,
+      "oracle_error": 0.175,
+      "majority_baseline_error": 0.47,
+      "predicted_positive_fraction": 0.565,
+      "true_positive_fraction": 0.47,
+      "min_probability": 0.12802135617874313,
+      "max_probability": 0.9999918907141158,
+      "lower": 0.19168562351841462,
+      "upper": 0.48091453107629134,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 3,
+      "oracle_error": 0.485,
+      "majority_baseline_error": 0.505,
+      "predicted_positive_fraction": 0.02,
+      "true_positive_fraction": 0.505,
+      "min_probability": 0.05449518936168899,
+      "max_probability": 0.626157525291674,
+      "lower": 0.23999026139412732,
+      "upper": 0.49843202548387444,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 4,
+      "oracle_error": 0.45,
+      "majority_baseline_error": 0.605,
+      "predicted_positive_fraction": 0.155,
+      "true_positive_fraction": 0.605,
+      "min_probability": 0.1001214303854093,
+      "max_probability": 0.6506677897094619,
+      "lower": 0.27212295145473364,
+      "upper": 0.5068992047825354,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 5,
+      "oracle_error": 0.305,
+      "majority_baseline_error": 0.465,
+      "predicted_positive_fraction": 0.16,
+      "true_positive_fraction": 0.465,
+      "min_probability": 0.05422592462507321,
+      "max_probability": 0.62988820072821,
+      "lower": 0.23195142541939573,
+      "upper": 0.4605991932877386,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 6,
+      "oracle_error": 0.36,
+      "majority_baseline_error": 0.555,
+      "predicted_positive_fraction": 0.195,
+      "true_positive_fraction": 0.555,
+      "min_probability": 0.09629585795428725,
+      "max_probability": 0.6852593707264419,
+      "lower": 0.22317443531396242,
+      "upper": 0.4501600066365644,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 7,
+      "oracle_error": 0.325,
+      "majority_baseline_error": 0.425,
+      "predicted_positive_fraction": 0.12,
+      "true_positive_fraction": 0.425,
+      "min_probability": 0.06447084716001122,
+      "max_probability": 0.8544314310741842,
+      "lower": 0.2676065233838225,
+      "upper": 0.5018077684631359,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 8,
+      "oracle_error": 0.45,
+      "majority_baseline_error": 0.575,
+      "predicted_positive_fraction": 0.125,
+      "true_positive_fraction": 0.575,
+      "min_probability": 0.054970100521563876,
+      "max_probability": 0.7889093823741812,
+      "lower": 0.2676065233838225,
+      "upper": 0.5018077684631359,
+      "status": "insufficient_evidence"
+    },
+    {
+      "block": 9,
+      "oracle_error": 0.32,
+      "majority_baseline_error": 0.49,
+      "predicted_positive_fraction": 0.17,
+      "true_positive_fraction": 0.49,
+      "min_probability": 0.053674787056886795,
+      "max_probability": 0.8532162080202338,
+      "lower": 0.2188072359111763,
+      "upper": 0.4449190705557523,
+      "status": "insufficient_evidence"
+    }
+  ]
+}

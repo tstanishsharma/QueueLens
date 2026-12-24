@@ -1,0 +1,15 @@
+{
+  "population": 1000,
+  "context_bytes_per_prediction": 4096,
+  "full_population_with_features": {
+    "python_peak_bytes": 4799028,
+    "seconds": 0.1053792090024217,
+    "returned_rows": 1000
+  },
+  "selected_twenty_without_features": {
+    "python_peak_bytes": 15356,
+    "seconds": 0.0036980280019633938,
+    "returned_rows": 20
+  },
+  "scope": "One development microbenchmark; tracemalloc tracks Python allocations, not total process RSS."
+}

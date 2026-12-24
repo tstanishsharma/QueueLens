@@ -1,0 +1,31 @@
+{
+  "scope": "Source used for the first 1000 validity runs; acquisition tie-break refinement follows separately. All inference/chronology code is unchanged.",
+  "files": {
+    "queuelens/config.py": "bd5c2036d47f54b2887479c8a19a2d0738cf625b0cef91d2f4579be29efaf046",
+    "queuelens/censoring.py": "033ce7b334c3a9161422c927c586998c0d944525d1833193b9e7765f0dba7305",
+    "queuelens/delay_certificate.py": "d6196c33a6955c0628581c4d97e4b2f5fc9a5c0f8542eac59bb904af6a603335",
+    "queuelens/eventlog.py": "fa99329296dca0779a1486288ab86ba88bfea24009b8fb37b5444e4777778e74",
+    "queuelens/allocation.py": "eb223c9337a2f1a70e743845c2e3906192630f01905eac91095b176e260d56cb",
+    "queuelens/aggregate.py": "f34bceae9989b8d3606b6adebf555ff966f4b93a82149ac257aa90620770fc6d",
+    "queuelens/schedule.py": "da5fabf5cbdc77f2c861c606680d0cc1d5eaa41942ea77ce6bafd924cfacd574",
+    "queuelens/diagnostics.py": "d4688027777f4da599830c125d8ccad573486d30ec69745df8db49d0b5d7e5b5",
+    "queuelens/anytime.py": "763381097de4f0ee3e419e0dcd8e603a230dafb91843677554d9ff3b8e9d4cd1",
+    "queuelens/sampling.py": "f2e85f17af8d82162068a0a8e51914ca0e3d11031f3230107059675b6256b127",
+    "queuelens/simulator.py": "b4ffdfe8c06c173c4a5ea9dfe76fd197adee870c8cc39777417b72017e7dfc40",
+    "queuelens/signals.py": "5ea89d22b1fd720dbfb29dad129abbab4cdfb6e44e40a0e87cff6a27603feefa",
+    "queuelens/api.py": "fca1a63d6220d7c015eb036f3ec3d0d7c0b82ed67877576973002628db8b71d2",
+    "queuelens/worker.py": "3df750156bcd9e62c1419baf4fa6c440dd7434e0abbe6faa0763d27baa73cdb5",
+    "queuelens/ledger.py": "b4a7208fe739eff738c712b2d41a1da2c6f305c5285207fed8d49557eea3b24d",
+    "queuelens/http_limits.py": "59ed9f7c34f7e00428930d7c8e559f94d2a2ca66eea0a053902de597e5780d28",
+    "queuelens/launch.py": "d2965f85e4494bbedb8bc9b5791fc45565075d78b1a7b4a4adc269d8f07c1517",
+    "queuelens/adaptive.py": "10b2b8c34c660ffc9b1433578a1722e6a22c7817bcc8791ebfc9fbff6097f42b",
+    "queuelens/risk.py": "08630c2fcbe083a31c0a121cc0d4a2c9543494c0f918d8d4922036b6b9b1063e",
+    "queuelens/decision.py": "45b5d703c0500278121481bceefa1639bc8efb6a13d919c6a0affdbaf5779ddc",
+    "queuelens/store.py": "a5e75f89363f71a61c791d9a70fe1e4a5a4b6363ff559429413987bf5cb1833a",
+    "queuelens/engine.py": "6b69e9d7476371cf73408fb2847916bab595189d56b8058fbc3498b80c505a2d",
+    "queuelens/rolling.py": "8b597a8db4fb3e7a382f89d3d0c93e03f779c7f8bf75b4b994433cf47753b8ac",
+    "queuelens/__init__.py": "bae142d224ded8cae8e5c232f1006914799d97bdae37c162b29cc5f1a508ac1f",
+    "queuelens/queue.py": "4f60844c534895cee7d8357c27e5e1d3664cb0ee037413f3a483229dcbc010bf",
+    "queuelens/web/index.html": "07d2b1754c6b81b3eb6fa2da2949b59ee95e833aa5b23cd9d304e6f55e5bdd77"
+  }
+}

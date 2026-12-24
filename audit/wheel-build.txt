@@ -1,0 +1,13 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: queuelens
+  Building wheel for queuelens (pyproject.toml): started
+  Building wheel for queuelens (pyproject.toml): finished with status 'done'
+  Created wheel for queuelens: filename=queuelens-0.2.1-py3-none-any.whl size=37177 sha256=d52e2c160967bcaaed3d19436ccf3d1b8e018572bb5b496aeb05d81ff6a8daa7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-b6ra_t8a/wheels/ec/f8/b0/c364e1b2806b761c7ed59ef83980e2e9c03e3c77ca7e97551f
+Successfully built queuelens
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip

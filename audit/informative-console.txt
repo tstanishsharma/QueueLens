@@ -1,0 +1,3 @@
+{"scenario": "informative_census", "runs": 100, "runs_with_any_miscoverage": 0, "runs_with_any_wrong_decision": 0, "decisions": 600, "abstentions": 0, "miscoverage_upper95": 0.029513049607039935, "wrong_decision_upper95": 0.029513049607039935}
+{"scenario": "informative_sample", "runs": 100, "runs_with_any_miscoverage": 0, "runs_with_any_wrong_decision": 0, "decisions": 600, "abstentions": 0, "miscoverage_upper95": 0.029513049607039935, "wrong_decision_upper95": 0.029513049607039935}
+False assumption counterexample: True True

@@ -1,0 +1,1486 @@
+[
+  {
+    "path": ".dockerignore",
+    "sha256": "b2bd78ef980c74a415c2e7b4d7ddd3e2a47f7d3efd0d6c0eaf0c40a8ad83c16e",
+    "bytes": 63,
+    "lines": 6
+  },
+  {
+    "path": ".github/workflows/verify.yml",
+    "sha256": "3f17870e773ba023f16208215548d393e34c628f62400898f57ba886d3ef3f91",
+    "bytes": 481,
+    "lines": 15
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "7195135149f673073963ec4c8f0fef744d512a81f23e06926b2724f0c91799af",
+    "bytes": 91,
+    "lines": 11
+  },
+  {
+    "path": "Blueprint.md",
+    "sha256": "f5661217dd43f96539cce5cdf92766be560a0b057788f90c235f4fccc6a69dfd",
+    "bytes": 15377,
+    "lines": 112
+  },
+  {
+    "path": "Decision.md",
+    "sha256": "499262b3eea58e9f139a12184123d57557942c686d75615ee1d16ce43e08cca3",
+    "bytes": 43353,
+    "lines": 404
+  },
+  {
+    "path": "Discovery.md",
+    "sha256": "bcf3ae7611b351d1df57a5395d5b2cd58201226fbaa9c9ef3d7255fb5d254f87",
+    "bytes": 21784,
+    "lines": 160
+  },
+  {
+    "path": "Dockerfile",
+    "sha256": "5655102c076437f0aa1490bd417ff84efb9da274f415362e6bc6f63d379e67b0",
+    "bytes": 502,
+    "lines": 10
+  },
+  {
+    "path": "Inspection.md",
+    "sha256": "b73ef0a8cb1fc30495166c2f621b0263f195d63fc36564a4b7d82396ca057a53",
+    "bytes": 26954,
+    "lines": 242
+  },
+  {
+    "path": "Papers.md",
+    "sha256": "41d845b5a9870e4348d8e66fad3eb0a3318aafe454f7678e8e01613ef5ec3bc3",
+    "bytes": 7762,
+    "lines": 49
+  },
+  {
+    "path": "Presentation.md",
+    "sha256": "4297506c11f0cdf494f5b5b7ab191146fe9dda3a2b9c27ad8d53d4cb5590d98d",
+    "bytes": 11606,
+    "lines": 111
+  },
+  {
+    "path": "README.md",
+    "sha256": "826feb28384a40f3bd5ebe007dc71f9b3a49c6654ed8e9e15baecbaef655052e",
+    "bytes": 6967,
+    "lines": 143
+  },
+  {
+    "path": "RELEASE_STATUS.md",
+    "sha256": "7140a1939cb85b1ae6a7f8ac69194a6906b960f49280ac101b520f6f35740dcd",
+    "bytes": 6589,
+    "lines": 116
+  },
+  {
+    "path": "Report.html",
+    "sha256": "383bd4f61e954c49119e99d50c563c1af0506b43dd4e2f385855e701a683bfef",
+    "bytes": 224509,
+    "lines": 3079
+  },
+  {
+    "path": "START_HERE_WINDOWS.md",
+    "sha256": "81dd02aa3bbf1a92a01fd94e0f27b017c4405684bd240c78a2b9d86cfbfeb91a",
+    "bytes": 5400,
+    "lines": 104
+  },
+  {
+    "path": "Sources.md",
+    "sha256": "8cac727c718625d27920edc25aca9d471968745cc09f135c75561d928ff8557c",
+    "bytes": 12180,
+    "lines": 130
+  },
+  {
+    "path": "Videos.md",
+    "sha256": "b4815c00910ef279634cb2c785af73e2d65bbc591e6d9258adb6b4b637ece908",
+    "bytes": 18964,
+    "lines": 105
+  },
+  {
+    "path": "audit.csv",
+    "sha256": "5a11600ec8369bfe60e576d975009144104e15faa280fd08f5ebc305327820ef",
+    "bytes": 5170,
+    "lines": 85,
+    "csv": {
+      "rows": 84,
+      "header": [
+        "source",
+        "policy",
+        "shift",
+        "seed",
+        "mae100",
+        "mae400"
+      ],
+      "first": [
+        "SEA",
+        "uniform",
+        "False",
+        "0",
+        "0.007625000000000007",
+        "0.007625000000000007"
+      ],
+      "last": [
+        "Elec2",
+        "stratified",
+        "True",
+        "9",
+        "0.02149999999999999",
+        "0.02149999999999999"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "audit.py",
+    "sha256": "d50c229ec765c2dcb0467330d492bfca06915dee7eba559e724567538098abdb",
+    "bytes": 2000,
+    "lines": 41
+  },
+  {
+    "path": "docs/component_status.md",
+    "sha256": "a003e6adc3f5012065d5190e06f51ce12998f971ccc5aae8290785d150fe2840",
+    "bytes": 2245,
+    "lines": 23
+  },
+  {
+    "path": "docs/event-log.md",
+    "sha256": "3b98f8f22d1cf1749edd497c4ed2cdd3ae015661f58847ec262a5604a41788a4",
+    "bytes": 2098,
+    "lines": 46
+  },
+  {
+    "path": "docs/math_notes.md",
+    "sha256": "4611a14f64469a4b88ef3b727966a602e29bf07c4ff796a6bbd01ef925b65844",
+    "bytes": 4244,
+    "lines": 89
+  },
+  {
+    "path": "docs/research_status.md",
+    "sha256": "6a1575fa75982f8b27a6105795f72847fe84b182f290c5b4612f14f517f32f45",
+    "bytes": 4711,
+    "lines": 84
+  },
+  {
+    "path": "docs/verification-results.json",
+    "sha256": "5cb5b24b6d784fb40a1d21a26bc9f69cde42eef0b9519a95081b25a70def60c0",
+    "bytes": 1719,
+    "lines": 45,
+    "structure": [
+      "version",
+      "verified_at",
+      "platform",
+      "python",
+      "regression_tests",
+      "regression_result",
+      "api_integration",
+      "live_scheduled_worker",
+      "browser_workflow",
+      "atomic_csv_imports",
+      "concurrent_identical_writes",
+      "exact_estimator",
+      "wheel",
+      "container",
+      "windows",
+      "github_ci",
+      "research",
+      "review_queue",
+      "authenticated_browser",
+      "diagnostics",
+      "review_learning",
+      "resource_limits"
+    ]
+  },
+  {
+    "path": "docs/windows-dependency-resolution.json",
+    "sha256": "521189a68c24c8a7c9325c4802ad973348e8299489f6dda199872d425e967ccd",
+    "bytes": 2586,
+    "lines": 104,
+    "structure": [
+      "target_python",
+      "target_platform",
+      "check",
+      "native_execution_verified",
+      "packages"
+    ]
+  },
+  {
+    "path": "docs/windows-full-dependency-resolution.json",
+    "sha256": "7a8e415b23f1a74154fa8a8201171edd54ca167ab318596e2faeca3cb18b2300",
+    "bytes": 3814,
+    "lines": 153,
+    "structure": [
+      "target_python",
+      "target_platform",
+      "check",
+      "native_execution_verified",
+      "packages"
+    ]
+  },
+  {
+    "path": "examples/eventlog_demo.py",
+    "sha256": "c5bd7fccbd9433314800ee271d630e9c725891152588247eee79993ca432e493",
+    "bytes": 980,
+    "lines": 23
+  },
+  {
+    "path": "examples/labels.csv",
+    "sha256": "8f64ca7052a8158afe626de2def7df9b1e9e17a9b7a9817985831bd64aad14c9",
+    "bytes": 126,
+    "lines": 3,
+    "csv": {
+      "rows": 2,
+      "header": [
+        "model_version",
+        "event_id",
+        "arrival_time",
+        "label"
+      ],
+      "first": [
+        "example-v1",
+        "event-a",
+        "2026-01-01T01:00:00Z",
+        "1"
+      ],
+      "last": [
+        "example-v1",
+        "event-b",
+        "2026-01-01T01:00:00Z",
+        "0"
+      ],
+      "widths": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "examples/monitor_demo.py",
+    "sha256": "1e624164ca5ed1750c49f029a026d1e7681a62154d456e30d44c0393e2322a97",
+    "bytes": 1338,
+    "lines": 27
+  },
+  {
+    "path": "examples/online_review_learning.py",
+    "sha256": "fb22c0599367e13c1eab7c7769df987a90c244c5a8e8ae8366fe7d02ed753d28",
+    "bytes": 4179,
+    "lines": 88
+  },
+  {
+    "path": "examples/persistent_demo.py",
+    "sha256": "0a8c4c0e4331261194bd2a2ec8b122b97ca3004f0e27737ecb3a731d8a33ef00",
+    "bytes": 1567,
+    "lines": 29
+  },
+  {
+    "path": "examples/predictions.csv",
+    "sha256": "17c22b0ca514f39831c6e8fdffb7fea047c0924622c5ae384209fda882e746f2",
+    "bytes": 134,
+    "lines": 3,
+    "csv": {
+      "rows": 2,
+      "header": [
+        "model_version",
+        "event_id",
+        "event_time",
+        "probability"
+      ],
+      "first": [
+        "example-v1",
+        "event-a",
+        "2026-01-01T00:00:00Z",
+        "0.1"
+      ],
+      "last": [
+        "example-v1",
+        "event-b",
+        "2026-01-01T00:00:00Z",
+        "0.9"
+      ],
+      "widths": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "examples/river_pipeline.py",
+    "sha256": "2a922927d658145ca621f689623e8aec5df793eab149e9d6943dde5f6f9695ca",
+    "bytes": 4910,
+    "lines": 86
+  },
+  {
+    "path": "examples/sampling_demo.py",
+    "sha256": "93da8addcd84c7305e064bcf7c888485ee30436f14116d135ffe6cfd37efee38",
+    "bytes": 574,
+    "lines": 15
+  },
+  {
+    "path": "examples/seed_dashboard.py",
+    "sha256": "b2050b302051acd22fbb9d896f9621f3e93a3c5150aa3c63de1e1b5f45e2372c",
+    "bytes": 728,
+    "lines": 14
+  },
+  {
+    "path": "examples/verify_browser.py",
+    "sha256": "ca422a60d8ab179bc220f984598e8bae9e88cbf9d6b3ba83421b10e24530da70",
+    "bytes": 7507,
+    "lines": 115
+  },
+  {
+    "path": "examples/verify_integration.py",
+    "sha256": "37d4fdea263ec774519072373b189fa2b9e0ba57db34c0370b61f232c811c14b",
+    "bytes": 2464,
+    "lines": 39
+  },
+  {
+    "path": "examples/verify_live_monitor.py",
+    "sha256": "5c4f754c0ffeae2c335611ec5b3cc80cbaba0192c50400c62f98485042c2a5f3",
+    "bytes": 3518,
+    "lines": 75
+  },
+  {
+    "path": "experiments/adaptive_comparison.csv",
+    "sha256": "6adec84663d7a0304cedad628908ff861b285302263f6faad1ba4ceb222e530b",
+    "bytes": 153633,
+    "lines": 1801,
+    "csv": {
+      "rows": 1800,
+      "header": [
+        "regime",
+        "seed",
+        "policy",
+        "bias",
+        "squared_error",
+        "pending_width"
+      ],
+      "first": [
+        "stable",
+        "0",
+        "uniform",
+        "0.024999999999999967",
+        "0.0006249999999999984",
+        "0.0"
+      ],
+      "last": [
+        "slow_high_error",
+        "199",
+        "adaptive",
+        "-0.03999999999999998",
+        "0.0015999999999999983",
+        "0.35"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "experiments/adaptive_comparison.py",
+    "sha256": "9157c13186c2a5aa77d164768373862bb6812274ddc5997f71e7d740a96ef19a",
+    "bytes": 3180,
+    "lines": 52
+  },
+  {
+    "path": "experiments/adaptive_fresh_comparison.csv",
+    "sha256": "d9a9e2299a49c061f9e52988ac9d3c1fc5e5959983526b05236be1ae1b44a499",
+    "bytes": 214168,
+    "lines": 2401,
+    "csv": {
+      "rows": 2400,
+      "header": [
+        "regime",
+        "seed",
+        "policy",
+        "bias",
+        "squared_error",
+        "pending_width"
+      ],
+      "first": [
+        "stable",
+        "1000",
+        "uniform",
+        "0.10999999999999999",
+        "0.012099999999999998",
+        "0.04999999999999999"
+      ],
+      "last": [
+        "slow_high_error",
+        "1199",
+        "adaptive_shrunk",
+        "0.02571428571428569",
+        "0.0006612244897959171",
+        "0.46703296703296693"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "experiments/adaptive_intervals.json",
+    "sha256": "9425f2272694b24d2143f333a4b06294144e0b503cdb88348c3374970d119ce5",
+    "bytes": 1525,
+    "lines": 56,
+    "structure": [
+      "bootstrap_seed",
+      "resamples",
+      "method",
+      "multiple_comparison_adjustment",
+      "comparisons"
+    ]
+  },
+  {
+    "path": "experiments/adaptive_intervals.py",
+    "sha256": "dac6f3fe0f4b20dbec04f3f08577ec7024c70fe90f4387ddc489d16f9d5ad1f7",
+    "bytes": 1489,
+    "lines": 31
+  },
+  {
+    "path": "experiments/adwin_comparison.csv",
+    "sha256": "bd67a65e992ba05692ab01024e5d81d9de2c5e74e6e9c2f8147e6602bcf68a9c",
+    "bytes": 15276,
+    "lines": 361,
+    "csv": {
+      "rows": 360,
+      "header": [
+        "seed",
+        "changed",
+        "delay",
+        "method",
+        "false_checks",
+        "missed",
+        "delay_blocks",
+        "abstention"
+      ],
+      "first": [
+        "2000",
+        "False",
+        "False",
+        "returned_error",
+        "0",
+        "0",
+        "",
+        "0.0"
+      ],
+      "last": [
+        "2029",
+        "True",
+        "correct_only",
+        "adwin",
+        "0",
+        "0",
+        "3",
+        "0.0"
+      ],
+      "widths": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "experiments/adwin_comparison.py",
+    "sha256": "dfa71b6bc37025a3c9745da15c27e808c2f7e13ba8350d0e7aa71dae5114ca2d",
+    "bytes": 1133,
+    "lines": 25
+  },
+  {
+    "path": "experiments/block_benchmark.py",
+    "sha256": "d2f930e40a840577d6a4b36bb0edfc146b103f46caf2cca36dd66092a8215b15",
+    "bytes": 5717,
+    "lines": 119
+  },
+  {
+    "path": "experiments/block_results.csv",
+    "sha256": "2f8e1036ec00ae6a02512f0d06ffaa125a07b2680a649a9de22673ea0a779a18",
+    "bytes": 10342,
+    "lines": 241,
+    "csv": {
+      "rows": 240,
+      "header": [
+        "seed",
+        "true_change",
+        "slow_reviews",
+        "method",
+        "false_alert_blocks",
+        "missed_incident",
+        "delay_blocks",
+        "abstention_fraction"
+      ],
+      "first": [
+        "0",
+        "False",
+        "False",
+        "returned_error",
+        "0",
+        "0",
+        "",
+        "0.0"
+      ],
+      "last": [
+        "29",
+        "True",
+        "True",
+        "bounded",
+        "0",
+        "0",
+        "4",
+        "0.48095238095238096"
+      ],
+      "widths": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "experiments/elec2_adaptive.csv",
+    "sha256": "a55f2faecd60b5101aab5d1bef8bc71b3d077f16118a87855d7ab67186b5bfab",
+    "bytes": 4696,
+    "lines": 121,
+    "csv": {
+      "rows": 120,
+      "header": [
+        "policy",
+        "audit_seed",
+        "block",
+        "squared_error"
+      ],
+      "first": [
+        "uniform",
+        "0",
+        "0",
+        "0.0024999999999999935"
+      ],
+      "last": [
+        "adaptive_half",
+        "2",
+        "9",
+        "0.0077049382716049206"
+      ],
+      "widths": [
+        4
+      ]
+    }
+  },
+  {
+    "path": "experiments/elec2_adaptive.py",
+    "sha256": "918cfc0ec649da7fad965de5bc150c50f7a32df451c8780aa7c9e8c2a136d112",
+    "bytes": 2887,
+    "lines": 51
+  },
+  {
+    "path": "experiments/elec2_all_features.json",
+    "sha256": "8bd27d6aea74f6cd959ef38e47157dc630f73aee91fedccab57e89c002b1ae49",
+    "bytes": 3645,
+    "lines": 122,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/elec2_budget_100.json",
+    "sha256": "e7ccacd125e3201080d8de01316e23a42fdd630cee5af6642c0d07acc8458658",
+    "bytes": 4042,
+    "lines": 133,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "skip_after_warmup",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/elec2_budget_20.json",
+    "sha256": "5324ce48c835544b6a09cb94713e3ab75297114710e2845d830ded6f8102ec7c",
+    "bytes": 4084,
+    "lines": 133,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "skip_after_warmup",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/elec2_budget_40.json",
+    "sha256": "5923649e7492caaee531e32f706d1439c939e8e293fde16a7fa19d66b199e757",
+    "bytes": 4095,
+    "lines": 133,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "skip_after_warmup",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/elec2_budget_summary.json",
+    "sha256": "bd1b8149cc147367bce980472a136171933cf2365ba33920791a13e985212847",
+    "bytes": 386,
+    "lines": 24,
+    "structure": {
+      "items": 3,
+      "first": {
+        "review_fraction": 0.1,
+        "total_reviews": 200,
+        "decisions": {
+          "insufficient_evidence": 10
+        }
+      }
+    }
+  },
+  {
+    "path": "experiments/elec2_later_slice.json",
+    "sha256": "5324ce48c835544b6a09cb94713e3ab75297114710e2845d830ded6f8102ec7c",
+    "bytes": 4084,
+    "lines": 133,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "skip_after_warmup",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/elec2_no_date.json",
+    "sha256": "d9173d5f3f367c6d33a04a9f2e717b79555fb8e8be533f7443302f73bdcf8e02",
+    "bytes": 3657,
+    "lines": 122,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "dataset",
+      "drop_date",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/exact_estimator_check.json",
+    "sha256": "a87e550a383df334acbf1a90712c25317ec5106b5d2219ab6b17505a379427ea",
+    "bytes": 334,
+    "lines": 9,
+    "structure": [
+      "populations",
+      "complete_draws",
+      "pending_label_cases",
+      "mean_estimate_matches_population",
+      "mean_estimated_variance_matches_exact_sampling_variance",
+      "pending_bounds_contain_complete_sample_estimate",
+      "scope"
+    ]
+  },
+  {
+    "path": "experiments/exact_estimator_check.py",
+    "sha256": "0a4c8baa36514540503e1c77a1bb82301d9211b6debc5c2ddf61a002417d0942",
+    "bytes": 2129,
+    "lines": 42
+  },
+  {
+    "path": "experiments/kl_validation.csv",
+    "sha256": "a1989dbf5fb4e513cd199527911bb27830c72a25329b5f1a5e1d457933147dc7",
+    "bytes": 11480,
+    "lines": 361,
+    "csv": {
+      "rows": 360,
+      "header": [
+        "seed",
+        "changed",
+        "delay",
+        "window",
+        "false_checks",
+        "missed",
+        "delay_blocks",
+        "abstention"
+      ],
+      "first": [
+        "100",
+        "False",
+        "False",
+        "3",
+        "0",
+        "0",
+        "",
+        "0.4"
+      ],
+      "last": [
+        "129",
+        "True",
+        "correct_only",
+        "8",
+        "0",
+        "0",
+        "7",
+        "0.45"
+      ],
+      "widths": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "experiments/kl_validation.py",
+    "sha256": "2945932ec8a20e7d2f6a1c6341cf74f47f42f67be6562a62a4fe823344e04848",
+    "bytes": 1233,
+    "lines": 24
+  },
+  {
+    "path": "experiments/manifest.json",
+    "sha256": "2ee29d623cf0b2d5615e2b2e4f8770c7896c1210479fe65d0622aabcdf5a18a9",
+    "bytes": 7753,
+    "lines": 89,
+    "structure": [
+      "schema",
+      "created_at",
+      "provenance",
+      "python",
+      "platform",
+      "packages",
+      "dataset",
+      "files"
+    ]
+  },
+  {
+    "path": "experiments/manifest.py",
+    "sha256": "829c34da10e44d31ba61c294b66cfc5dc47b00f989f8dc3ea4c2402968600e4e",
+    "bytes": 2378,
+    "lines": 55
+  },
+  {
+    "path": "experiments/monitor_objectives.csv",
+    "sha256": "df20df212970c6dc250b35545f6c1e25007b39a209bd76de67df26546610193c",
+    "bytes": 86699,
+    "lines": 2401,
+    "csv": {
+      "rows": 2400,
+      "header": [
+        "scenario",
+        "seed",
+        "block",
+        "actual_window_error",
+        "risk_decision",
+        "adwin_signals"
+      ],
+      "first": [
+        "stable_low",
+        "0",
+        "0",
+        "0.085",
+        "within_limit",
+        "0"
+      ],
+      "last": [
+        "deteriorating",
+        "29",
+        "19",
+        "0.604",
+        "alert",
+        "0"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "experiments/monitor_objectives.py",
+    "sha256": "2b5b81c16b038f16662a18a5a8f1c5bc7af732dc684bb404abf264dc8fcf083c",
+    "bytes": 2065,
+    "lines": 41
+  },
+  {
+    "path": "experiments/online_review_learning.json",
+    "sha256": "cee08b8c4a11311b1e81df1130da0156ececb1b626fa7f8159a4cea86b476bcf",
+    "bytes": 573,
+    "lines": 24,
+    "structure": {
+      "items": 2,
+      "first": {
+        "learn_from_reviews": false,
+        "requested": 200,
+        "labels_received": 200,
+        "review_training_updates": 0,
+        "peak_pending": 20,
+        "error_before_reversal": 0.012,
+        "error_after_reversal": 0.988,
+        "warmup_examples": 2000,
+        "evaluation_predictions": 1000
+      }
+    }
+  },
+  {
+    "path": "experiments/online_review_learning_adaptive.json",
+    "sha256": "7293649d4c7064ea9f086b3b0dad70ee3bfe3202b105b6f7f3078844ed676cb4",
+    "bytes": 625,
+    "lines": 26,
+    "structure": {
+      "items": 2,
+      "first": {
+        "policy": "adaptive",
+        "learn_from_reviews": false,
+        "requested": 200,
+        "labels_received": 200,
+        "review_training_updates": 0,
+        "peak_pending": 20,
+        "error_before_reversal": 0.012,
+        "error_after_reversal": 0.988,
+        "warmup_examples": 2000,
+        "evaluation_predictions": 1000
+      }
+    }
+  },
+  {
+    "path": "experiments/replay_memory.json",
+    "sha256": "338998a3ccdf5690bc287691cdd8e9d3b3c80c16798c97b90cfced5680547d19",
+    "bytes": 448,
+    "lines": 15,
+    "structure": [
+      "population",
+      "context_bytes_per_prediction",
+      "full_population_with_features",
+      "selected_twenty_without_features",
+      "scope"
+    ]
+  },
+  {
+    "path": "experiments/replay_memory.py",
+    "sha256": "7e899a63c20ccb304af4148490cc55e001d986ad4bdb9c70a7126cdcb65ee201",
+    "bytes": 1699,
+    "lines": 37
+  },
+  {
+    "path": "experiments/river_reversed.json",
+    "sha256": "a109e5cf733604fa0bd7cc80aaef29ecc9945df6dee9ad720d209a872e77995a",
+    "bytes": 1748,
+    "lines": 80,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/river_stable.json",
+    "sha256": "656741e2cf42903df2ca3fe7ae6cb8017b0de5d68b8c40bea4cb9457a44f234b",
+    "bytes": 1727,
+    "lines": 80,
+    "structure": [
+      "model_version",
+      "predictions",
+      "reviews",
+      "warmup",
+      "seed",
+      "reverse_after_block",
+      "blocks"
+    ]
+  },
+  {
+    "path": "experiments/rolling_benchmark.py",
+    "sha256": "73b5cbda5b2e9deca568c02d42af3a8c4deae616f3c62215e4a5dca0aac12e94",
+    "bytes": 1275,
+    "lines": 25
+  },
+  {
+    "path": "experiments/rolling_results.csv",
+    "sha256": "d630eb59f1f68fbb8e377673a1db72ac502301840cc92a4842ad27b55ae09690",
+    "bytes": 10806,
+    "lines": 241,
+    "csv": {
+      "rows": 240,
+      "header": [
+        "seed",
+        "changed",
+        "delay",
+        "budget",
+        "changed_error",
+        "method",
+        "false_blocks",
+        "missed",
+        "delay_blocks",
+        "abstention"
+      ],
+      "first": [
+        "0",
+        "False",
+        "False",
+        "20",
+        "0.45",
+        "rolling",
+        "0",
+        "0",
+        "",
+        "0.35"
+      ],
+      "last": [
+        "29",
+        "True",
+        "correct_only",
+        "100",
+        "0.7",
+        "rolling",
+        "0",
+        "0",
+        "3",
+        "0.1"
+      ],
+      "widths": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "experiments/run_recorded.py",
+    "sha256": "1c9158bce3445681a48c7d3f49705b546c3d0611097e3a725a9b72b0dd5a6bf2",
+    "bytes": 3755,
+    "lines": 85
+  },
+  {
+    "path": "experiments/saved_adaptive_benchmark.py",
+    "sha256": "6e29f1f63f98510eef9bc6e04fe58f6243d0a23c519aff1dfea4deb3f59bb603",
+    "bytes": 2870,
+    "lines": 60
+  },
+  {
+    "path": "experiments/saved_adaptive_results.csv",
+    "sha256": "9b7abf93e70c0bd3d4d2e1ac042e3d5c4618bf4043dc63941712b299c673babf",
+    "bytes": 36349,
+    "lines": 801,
+    "csv": {
+      "rows": 800,
+      "header": [
+        "regime",
+        "policy",
+        "seed",
+        "block",
+        "squared_error"
+      ],
+      "first": [
+        "stable",
+        "uniform",
+        "0",
+        "0",
+        "0.0004000000000000007"
+      ],
+      "last": [
+        "reversal",
+        "adaptive_half",
+        "9",
+        "9",
+        "0.0003999999999999985"
+      ],
+      "widths": [
+        5
+      ]
+    }
+  },
+  {
+    "path": "experiments/stress_benchmark.py",
+    "sha256": "b953dba0dd7677a072c002e4f95226c00bca385b17c37d5d00342b4f1292a8b7",
+    "bytes": 1291,
+    "lines": 25
+  },
+  {
+    "path": "experiments/stress_results.csv",
+    "sha256": "cad0f1668ad83fadd6c13432ac6e53f919dbc1e1dbe66b18a3c46a7c8cc1161c",
+    "bytes": 25109,
+    "lines": 481,
+    "csv": {
+      "rows": 480,
+      "header": [
+        "seed",
+        "changed",
+        "delay",
+        "budget",
+        "changed_error",
+        "method",
+        "false_blocks",
+        "missed",
+        "delay_blocks",
+        "abstention"
+      ],
+      "first": [
+        "0",
+        "False",
+        "False",
+        "20",
+        "0.45",
+        "returned_error",
+        "0",
+        "0",
+        "",
+        "0.0"
+      ],
+      "last": [
+        "29",
+        "True",
+        "correct_only",
+        "100",
+        "0.7",
+        "bounded",
+        "0",
+        "0",
+        "1",
+        "0.3523809523809524"
+      ],
+      "widths": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "experiments/window_validation.csv",
+    "sha256": "7b081a5d17404a7ebbf4ecbafa79e43adef56e9808cde8fd442ba73e8dd4e428",
+    "bytes": 11463,
+    "lines": 361,
+    "csv": {
+      "rows": 360,
+      "header": [
+        "seed",
+        "changed",
+        "delay",
+        "window",
+        "false_checks",
+        "missed",
+        "delay_blocks",
+        "abstention"
+      ],
+      "first": [
+        "100",
+        "False",
+        "False",
+        "3",
+        "0",
+        "0",
+        "",
+        "0.8"
+      ],
+      "last": [
+        "129",
+        "True",
+        "correct_only",
+        "8",
+        "0",
+        "0",
+        "8",
+        "0.6"
+      ],
+      "widths": [
+        8
+      ]
+    }
+  },
+  {
+    "path": "experiments/window_validation.py",
+    "sha256": "774d6d7899348b2e293dd13fbac79979edcde1b939ae5d890dc457dd978ae6bb",
+    "bytes": 1234,
+    "lines": 24
+  },
+  {
+    "path": "launch_windows.bat",
+    "sha256": "65c78635d419cf3f6a562a509499a7ca6227e35af6a1468b38cef7a33deb9828",
+    "bytes": 648,
+    "lines": 22
+  },
+  {
+    "path": "pilot.csv",
+    "sha256": "d76902540548f899b413e24f5dea9e023bea1bd0bb40b14621fdc3f5216637ea",
+    "bytes": 2206,
+    "lines": 45,
+    "csv": {
+      "rows": 44,
+      "header": [
+        "source",
+        "policy",
+        "delay_shift",
+        "seed",
+        "full_error",
+        "returned",
+        "peak_pending",
+        "observed_error",
+        "alarms",
+        "first_after_5000"
+      ],
+      "first": [
+        "SEA",
+        "random",
+        "False",
+        "0",
+        "0.4993",
+        "998",
+        "2",
+        "0.499",
+        "1",
+        "5139"
+      ],
+      "last": [
+        "Elec2",
+        "margin",
+        "True",
+        "0",
+        "0.4245",
+        "998",
+        "2",
+        "0.83868",
+        "1",
+        "6779"
+      ],
+      "widths": [
+        10
+      ]
+    }
+  },
+  {
+    "path": "pilot.py",
+    "sha256": "a59df2f67f8547f18f38a294c6f6c236dc1bbb1123bc33ac47c3159525e38873",
+    "bytes": 2348,
+    "lines": 52
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "0ec515816132c467bf829134d3ec101b4d5c10bedb87a80468c23249570d5c4b",
+    "bytes": 687,
+    "lines": 28
+  },
+  {
+    "path": "requirements-api.txt",
+    "sha256": "b5019e5bac4d4e52741513380b88f220a42ec0e84e5a047cd779ac1dd21f9a4b",
+    "bytes": 51,
+    "lines": 3
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "e46ff987fd15274c8c08001d32bdaeaa8ccd83aa965c5517661e9774c04623f6",
+    "bytes": 58,
+    "lines": 4
+  },
+  {
+    "path": "runs/20261224T073704-ad234da7/output.log",
+    "sha256": "e68c5b7eec25ae294accbb4643ea61ea04e20c4da81b9cbba7a9ae1470d21ef4",
+    "bytes": 519,
+    "lines": 9
+  },
+  {
+    "path": "runs/20261224T073704-ad234da7/run.json",
+    "sha256": "fc8907bcf747c9029910d988a6a1826422531e1938dbb87c0ca1f339317d45f1",
+    "bytes": 12091,
+    "lines": 232,
+    "structure": [
+      "run_id",
+      "status",
+      "command",
+      "started_at",
+      "python",
+      "platform",
+      "packages",
+      "source_before",
+      "exit_code",
+      "finished_at",
+      "source_after",
+      "source_changed",
+      "artifact_hashes"
+    ]
+  },
+  {
+    "path": "runs/20261224T073754-d2fc4637/artifacts/adaptive_comparison.csv",
+    "sha256": "6adec84663d7a0304cedad628908ff861b285302263f6faad1ba4ceb222e530b",
+    "bytes": 153633,
+    "lines": 1801,
+    "csv": {
+      "rows": 1800,
+      "header": [
+        "regime",
+        "seed",
+        "policy",
+        "bias",
+        "squared_error",
+        "pending_width"
+      ],
+      "first": [
+        "stable",
+        "0",
+        "uniform",
+        "0.024999999999999967",
+        "0.0006249999999999984",
+        "0.0"
+      ],
+      "last": [
+        "slow_high_error",
+        "199",
+        "adaptive",
+        "-0.03999999999999998",
+        "0.0015999999999999983",
+        "0.35"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "runs/20261224T073754-d2fc4637/output.log",
+    "sha256": "e68c5b7eec25ae294accbb4643ea61ea04e20c4da81b9cbba7a9ae1470d21ef4",
+    "bytes": 519,
+    "lines": 9
+  },
+  {
+    "path": "runs/20261224T073754-d2fc4637/run.json",
+    "sha256": "3abc4f17a7a345c208fd784706ee0ae664a42f5dfa46be48cb49a52c7d71004a",
+    "bytes": 12220,
+    "lines": 235,
+    "structure": [
+      "run_id",
+      "status",
+      "command",
+      "started_at",
+      "python",
+      "platform",
+      "packages",
+      "source_before",
+      "exit_code",
+      "finished_at",
+      "source_after",
+      "source_changed",
+      "artifact_hashes",
+      "captured_artifacts"
+    ]
+  },
+  {
+    "path": "runs/20261224T122352-16f35e15/artifacts/adaptive_comparison.csv",
+    "sha256": "6adec84663d7a0304cedad628908ff861b285302263f6faad1ba4ceb222e530b",
+    "bytes": 153633,
+    "lines": 1801,
+    "csv": {
+      "rows": 1800,
+      "header": [
+        "regime",
+        "seed",
+        "policy",
+        "bias",
+        "squared_error",
+        "pending_width"
+      ],
+      "first": [
+        "stable",
+        "0",
+        "uniform",
+        "0.024999999999999967",
+        "0.0006249999999999984",
+        "0.0"
+      ],
+      "last": [
+        "slow_high_error",
+        "199",
+        "adaptive",
+        "-0.03999999999999998",
+        "0.0015999999999999983",
+        "0.35"
+      ],
+      "widths": [
+        6
+      ]
+    }
+  },
+  {
+    "path": "runs/20261224T122352-16f35e15/output.log",
+    "sha256": "e68c5b7eec25ae294accbb4643ea61ea04e20c4da81b9cbba7a9ae1470d21ef4",
+    "bytes": 519,
+    "lines": 9
+  },
+  {
+    "path": "runs/20261224T122352-16f35e15/run.json",
+    "sha256": "413317d2a5fae46cf50bd0440819516d0a9235a624000f8314450a9f8985d019",
+    "bytes": 12260,
+    "lines": 235,
+    "structure": [
+      "run_id",
+      "status",
+      "command",
+      "started_at",
+      "python",
+      "platform",
+      "packages",
+      "source_before",
+      "exit_code",
+      "finished_at",
+      "source_after",
+      "source_changed",
+      "artifact_hashes",
+      "captured_artifacts"
+    ]
+  },
+  {
+    "path": "scripts/package_release.py",
+    "sha256": "fbcaf5f4e3c7ebadd1713f587e2e01f769a626e702db398c97e3aa6e5ba72f52",
+    "bytes": 1114,
+    "lines": 24
+  },
+  {
+    "path": "src/queuelens/__init__.py",
+    "sha256": "bae142d224ded8cae8e5c232f1006914799d97bdae37c162b29cc5f1a508ac1f",
+    "bytes": 318,
+    "lines": 9
+  },
+  {
+    "path": "src/queuelens/adaptive.py",
+    "sha256": "21ba0719690509da7750c7c1715989e60dc525f501fbafe5a8123e9143583cb2",
+    "bytes": 3035,
+    "lines": 60
+  },
+  {
+    "path": "src/queuelens/api.py",
+    "sha256": "ab310e8141cf0dd7fffa4900908b932fd24afe850f0951719e8a8c123b54b736",
+    "bytes": 18221,
+    "lines": 396
+  },
+  {
+    "path": "src/queuelens/decision.py",
+    "sha256": "0d6a7fcf59e861d792c955654eae17e40a035029d03b1c2925c96e5f4acd41db",
+    "bytes": 1571,
+    "lines": 39
+  },
+  {
+    "path": "src/queuelens/diagnostics.py",
+    "sha256": "b3bea03fad8c8dbb73d6a72d4284557cdc54ba53fbbf6aa22b79696fa3a8a166",
+    "bytes": 2123,
+    "lines": 44
+  },
+  {
+    "path": "src/queuelens/eventlog.py",
+    "sha256": "402a39537c1b95ef67fb65a43e3b3cf86101decc705aa3aa6c6cd227221ce445",
+    "bytes": 8655,
+    "lines": 211
+  },
+  {
+    "path": "src/queuelens/launch.py",
+    "sha256": "d2965f85e4494bbedb8bc9b5791fc45565075d78b1a7b4a4adc269d8f07c1517",
+    "bytes": 2034,
+    "lines": 56
+  },
+  {
+    "path": "src/queuelens/queue.py",
+    "sha256": "c0d5ace9e56fd63ac39c6f2101e7f60c0abda9781a5664cc0d1387161d72e64f",
+    "bytes": 8853,
+    "lines": 148
+  },
+  {
+    "path": "src/queuelens/risk.py",
+    "sha256": "80745796a6ca2ef38f45bb065d125395f1fc557e41b90877b6752e7710c31a3b",
+    "bytes": 2663,
+    "lines": 59
+  },
+  {
+    "path": "src/queuelens/rolling.py",
+    "sha256": "7639d33e4a3fe1be21349ef7e23d11ffdd6cea6f72bad08c283da6e6ee94e248",
+    "bytes": 3998,
+    "lines": 90
+  },
+  {
+    "path": "src/queuelens/sampling.py",
+    "sha256": "45690d05a08c4f47aa34c92c1830a6d8256959646a3489b004d161112083797b",
+    "bytes": 4251,
+    "lines": 121
+  },
+  {
+    "path": "src/queuelens/schedule.py",
+    "sha256": "cc22c923ba293095e9850729b20a5ecc6f40ced6bb6afb1d16f868a03c96b8cf",
+    "bytes": 7817,
+    "lines": 143
+  },
+  {
+    "path": "src/queuelens/signals.py",
+    "sha256": "5ea89d22b1fd720dbfb29dad129abbab4cdfb6e44e40a0e87cff6a27603feefa",
+    "bytes": 1441,
+    "lines": 29
+  },
+  {
+    "path": "src/queuelens/store.py",
+    "sha256": "20b06f03be9930d1f7cf156cbb7f612785582e02a0ad6b9160e343107ee94528",
+    "bytes": 7995,
+    "lines": 135
+  },
+  {
+    "path": "src/queuelens/web/index.html",
+    "sha256": "00335997d4b894ee22e44e9091ed3ad2d2253fe35b8562a3bc9e2ba5f23ccc4f",
+    "bytes": 25419,
+    "lines": 386
+  },
+  {
+    "path": "src/queuelens/worker.py",
+    "sha256": "ae2512f105cfdaf8473c52442afc4273ffb37b4775f034d75fd326c6ce03ce65",
+    "bytes": 2811,
+    "lines": 65
+  },
+  {
+    "path": "tests/test_access.py",
+    "sha256": "5a9d47e1a780d6341f86263bc1eede0a354eaf57e991d609a48fb7dc7bce3e72",
+    "bytes": 792,
+    "lines": 15
+  },
+  {
+    "path": "tests/test_diagnostics.py",
+    "sha256": "3e250445c60916733c6d7fe78e533ffb23c5942a4f8b7e75ea70d3409bac59ad",
+    "bytes": 946,
+    "lines": 18
+  },
+  {
+    "path": "tests/test_imports.py",
+    "sha256": "4b15b45af8b62ee01767350a2e1c16df3f994cc4172cdfa0b71c2a81ff98cc39",
+    "bytes": 3435,
+    "lines": 70
+  },
+  {
+    "path": "tests/test_plan_history.py",
+    "sha256": "6da039fd089c6f6b67c80cc1184da27132941950550328f7606af4ad52e3e240",
+    "bytes": 1097,
+    "lines": 21
+  },
+  {
+    "path": "tests/test_queue.py",
+    "sha256": "6c708249c7b57e7a3d09b9c995cdbd7c757a5dc1b48aa8c14507a5ffdcdce641",
+    "bytes": 4285,
+    "lines": 90
+  },
+  {
+    "path": "tests/test_replay.py",
+    "sha256": "f73af50fcb3980bbffb772a8534af109f5b8b681f008df48e34ce235d2d367e2",
+    "bytes": 1896,
+    "lines": 35
+  }
+]

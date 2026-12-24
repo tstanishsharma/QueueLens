@@ -1,0 +1,62 @@
+{
+  "version": "0.3.0",
+  "completed_at": "2026-12-24T18:09:03.522100+00:00",
+  "stage": "Approved mechanism built; adversarial engineering checks completed",
+  "tests": {
+    "regressions": 84,
+    "result": "passed",
+    "all_switch_combinations": 16,
+    "legacy_api_live_browser": "passed",
+    "research_api_live_worker": "passed",
+    "research_authenticated_browser_mobile_replay": "passed",
+    "installed_wheel": "passed",
+    "nonroot_container": "passed"
+  },
+  "simulation_checks": {
+    "valid_assumption_runs": 1100,
+    "issued_looks": 9800,
+    "runs_with_any_miscoverage": 0,
+    "runs_with_false_alert": 0,
+    "runs_with_false_within_limit": 0,
+    "abstentions": 8275,
+    "scenarios": 11,
+    "caveat": "Conditional simulation checks, not a general guarantee or power benchmark. Per-scenario 100-run upper95 endpoints are pointwise, not simultaneous across scenarios.",
+    "source_note": "First 1000 runs used the archived phase3-validated-source. The final 100 adaptive-policy runs use the refined acquisition tie-break. Certificate mathematics and chronology were unchanged."
+  },
+  "retained_counterexample": {
+    "file": "audit/false-assumption-counterexample.json",
+    "true_error": 0.7833333333333333,
+    "first_upper_bound": 0.005000000000000002,
+    "first_status": "within_limit",
+    "explanation": "Intentionally false completion model; later conflict detection did not prevent the earlier false verdict"
+  },
+  "wheel": {
+    "file": "queuelens-0.3.0-py3-none-any.whl",
+    "sha256": "60d4812f85197f678ee5a12c5f4b1ae6ecdd795c851324c777c3743a2fcbe235",
+    "source_and_assets_match": true
+  },
+  "container": {
+    "image_id": "sha256:a18ad27e67d5a482118d380ae03aff5ae1357fc602425423945740ffd628136a",
+    "verified": "Non-root API, queue completion, automatic issuance and both replay types",
+    "trusted_build_ca_secret": true
+  },
+  "implementation_hashes": {
+    "config.py": "bd5c2036d47f54b2887479c8a19a2d0738cf625b0cef91d2f4579be29efaf046",
+    "ledger.py": "b4a7208fe739eff738c712b2d41a1da2c6f305c5285207fed8d49557eea3b24d",
+    "anytime.py": "763381097de4f0ee3e419e0dcd8e603a230dafb91843677554d9ff3b8e9d4cd1",
+    "delay_certificate.py": "57fd6fa290278cd5a04067e5d777833f3dee7514df4ce70303c2ba696225a1f7",
+    "allocation.py": "4504f4aca674d22b2445374661db4fd38e6b8a3e4c3e26fa05d89ddba4f52514",
+    "censoring.py": "033ce7b334c3a9161422c927c586998c0d944525d1833193b9e7765f0dba7305",
+    "engine.py": "6b69e9d7476371cf73408fb2847916bab595189d56b8058fbc3498b80c505a2d",
+    "eventlog.py": "fa99329296dca0779a1486288ab86ba88bfea24009b8fb37b5444e4777778e74",
+    "queue.py": "4f60844c534895cee7d8357c27e5e1d3664cb0ee037413f3a483229dcbc010bf",
+    "store.py": "a5e75f89363f71a61c791d9a70fe1e4a5a4b6363ff559429413987bf5cb1833a",
+    "aggregate.py": "f34bceae9989b8d3606b6adebf555ff966f4b93a82149ac257aa90620770fc6d"
+  },
+  "original_zip_sha256": "53fe60d0f7d05264737b3c49ec0a476ab9da4dc4943170c5cb64130f832d6e3e",
+  "audit_zip_sha256": "a7c7ab73f1074e4c5d881e1354617feb0b8767e6c2d5ee2a0d3c822616d2f77a",
+  "native_windows": "unverified",
+  "github_ci": "configuration supplied; not executed on GitHub",
+  "scientific_novelty": "unverified; related mechanisms and underlying methods already exist",
+  "remaining": "Independent statistical review, real delay validation, production hardening, retention/load testing and native Windows verification"
+}

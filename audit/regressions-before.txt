@@ -1,0 +1,183 @@
+test_adaptive_current_future_label_cannot_leak (test_audit_regressions.AuditRegressions.test_adaptive_current_future_label_cannot_leak) ... FAIL
+test_already_ingested_future_label_cannot_be_used_to_choose_a_draw (test_audit_regressions.AuditRegressions.test_already_ingested_future_label_cannot_be_used_to_choose_a_draw) ... FAIL
+test_cached_check_still_validates_index_type (test_audit_regressions.AuditRegressions.test_cached_check_still_validates_index_type) ... ERROR
+test_consistent_out_of_order_revision_ingestion_allowed (test_audit_regressions.AuditRegressions.test_consistent_out_of_order_revision_ingestion_allowed) ... ok
+test_contradictory_revision_time_order_rejected (test_audit_regressions.AuditRegressions.test_contradictory_revision_time_order_rejected) ... FAIL
+test_diagnostics_checks_population_overlap_not_just_selected_ids (test_audit_regressions.AuditRegressions.test_diagnostics_checks_population_overlap_not_just_selected_ids) ... FAIL
+test_due_plan_excludes_labels_imported_after_check_time (test_audit_regressions.AuditRegressions.test_due_plan_excludes_labels_imported_after_check_time) ... FAIL
+test_event_rows_are_append_only_through_sql (test_audit_regressions.AuditRegressions.test_event_rows_are_append_only_through_sql) ... FAIL
+test_ingestion_cutoff_survives_reopen_and_backdated_import (test_audit_regressions.AuditRegressions.test_ingestion_cutoff_survives_reopen_and_backdated_import) ... ERROR
+test_plan_cannot_refer_to_unfrozen_future_population (test_audit_regressions.AuditRegressions.test_plan_cannot_refer_to_unfrozen_future_population) ... FAIL
+test_population_overlap_rejected_by_math_layer (test_audit_regressions.AuditRegressions.test_population_overlap_rejected_by_math_layer) ... FAIL
+test_revised_label_cannot_silently_change_confidence_target (test_audit_regressions.AuditRegressions.test_revised_label_cannot_silently_change_confidence_target) ... FAIL
+test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) ... 
+  test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=nan, label=0) ... FAIL
+  test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=0.1, label=2) ... FAIL
+  test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=0.1, label=True) ... FAIL
+test_sampling_validation_has_no_bool_or_float_integer_coercion (test_audit_regressions.AuditRegressions.test_sampling_validation_has_no_bool_or_float_integer_coercion) ... 
+  test_sampling_validation_has_no_bool_or_float_integer_coercion (test_audit_regressions.AuditRegressions.test_sampling_validation_has_no_bool_or_float_integer_coercion) (b=True) ... FAIL
+test_stratified_tiny_budget_cannot_persist_zero_support (test_audit_regressions.AuditRegressions.test_stratified_tiny_budget_cannot_persist_zero_support) ... FAIL
+test_zero_and_fractional_budgets_rejected_before_persistence (test_audit_regressions.AuditRegressions.test_zero_and_fractional_budgets_rejected_before_persistence) ... 
+  test_zero_and_fractional_budgets_rejected_before_persistence (test_audit_regressions.AuditRegressions.test_zero_and_fractional_budgets_rejected_before_persistence) (b=0) ... FAIL
+
+======================================================================
+ERROR: test_cached_check_still_validates_index_type (test_audit_regressions.AuditRegressions.test_cached_check_still_validates_index_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 104, in test_cached_check_still_validates_index_type
+    with self.assertRaises(ValueError):s.run_check('p',True)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/QueueLens-audit/src/queuelens/schedule.py", line 88, in run_check
+    raise KeyError("Unknown monitoring plan")
+KeyError: 'Unknown monitoring plan'
+
+======================================================================
+ERROR: test_ingestion_cutoff_survives_reopen_and_backdated_import (test_audit_regressions.AuditRegressions.test_ingestion_cutoff_survives_reopen_and_backdated_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 80, in test_ingestion_cutoff_survives_reopen_and_backdated_import
+    rows,_=s.replay_block('v','b',T,knowledge_as_of=before)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AuditStore.replay_block() got an unexpected keyword argument 'knowledge_as_of'
+
+======================================================================
+FAIL: test_adaptive_current_future_label_cannot_leak (test_audit_regressions.AuditRegressions.test_adaptive_current_future_label_cannot_leak)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 39, in test_adaptive_current_future_label_cannot_leak
+    with self.assertRaises(ValueError):s.create_adaptive_block('v','b',['0','1','2','3'],T,4)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_already_ingested_future_label_cannot_be_used_to_choose_a_draw (test_audit_regressions.AuditRegressions.test_already_ingested_future_label_cannot_be_used_to_choose_a_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 35, in test_already_ingested_future_label_cannot_be_used_to_choose_a_draw
+    with self.assertRaises(ValueError):s.create_block('v','b',['0','1'],T,1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_contradictory_revision_time_order_rejected (test_audit_regressions.AuditRegressions.test_contradictory_revision_time_order_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 43, in test_contradictory_revision_time_order_rejected
+    with self.assertRaises(ValueError):s.record_label(LabelEvent('v','0',T+timedelta(hours=1),1,2))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_diagnostics_checks_population_overlap_not_just_selected_ids (test_audit_regressions.AuditRegressions.test_diagnostics_checks_population_overlap_not_just_selected_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 69, in test_diagnostics_checks_population_overlap_not_just_selected_ids
+    with self.assertRaises(ValueError):diagnose(blocks)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_due_plan_excludes_labels_imported_after_check_time (test_audit_regressions.AuditRegressions.test_due_plan_excludes_labels_imported_after_check_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 100, in test_due_plan_excludes_labels_imported_after_check_time
+    self.assertEqual(result['decision']['status'],'insufficient_evidence')
+AssertionError: 'alert' != 'insufficient_evidence'
+- alert
++ insufficient_evidence
+
+
+======================================================================
+FAIL: test_event_rows_are_append_only_through_sql (test_audit_regressions.AuditRegressions.test_event_rows_are_append_only_through_sql)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 87, in test_event_rows_are_append_only_through_sql
+    with self.assertRaises(sqlite3.IntegrityError):s._db.execute("UPDATE predictions SET probability=.9 WHERE event_id='0'")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: IntegrityError not raised
+
+======================================================================
+FAIL: test_plan_cannot_refer_to_unfrozen_future_population (test_audit_regressions.AuditRegressions.test_plan_cannot_refer_to_unfrozen_future_population)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 72, in test_plan_cannot_refer_to_unfrozen_future_population
+    with self.assertRaises(ValueError):s.register_plan('p','v',[dict(as_of=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat(),block_ids=['missing'])])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_population_overlap_rejected_by_math_layer (test_audit_regressions.AuditRegressions.test_population_overlap_rejected_by_math_layer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 65, in test_population_overlap_rejected_by_math_layer
+    with self.assertRaises(ValueError):decide_window(blocks)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_revised_label_cannot_silently_change_confidence_target (test_audit_regressions.AuditRegressions.test_revised_label_cannot_silently_change_confidence_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 61, in test_revised_label_cannot_silently_change_confidence_target
+    with self.assertRaises(ValueError):estimate_risk(*s.replay_block('v','b',T+timedelta(hours=1)))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=nan, label=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 55, in test_risk_rejects_nonbinary_label_and_nonfinite_probability
+    with self.subTest(probability=probability,label=label),self.assertRaises(ValueError):
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=0.1, label=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 55, in test_risk_rejects_nonbinary_label_and_nonfinite_probability
+    with self.subTest(probability=probability,label=label),self.assertRaises(ValueError):
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_risk_rejects_nonbinary_label_and_nonfinite_probability (test_audit_regressions.AuditRegressions.test_risk_rejects_nonbinary_label_and_nonfinite_probability) (probability=0.1, label=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 55, in test_risk_rejects_nonbinary_label_and_nonfinite_probability
+    with self.subTest(probability=probability,label=label),self.assertRaises(ValueError):
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_sampling_validation_has_no_bool_or_float_integer_coercion (test_audit_regressions.AuditRegressions.test_sampling_validation_has_no_bool_or_float_integer_coercion) (b=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 51, in test_sampling_validation_has_no_bool_or_float_integer_coercion
+    with self.subTest(b=b),self.assertRaises(ValueError):allocate_audits([Candidate('a',0)],b,block_id='b')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_stratified_tiny_budget_cannot_persist_zero_support (test_audit_regressions.AuditRegressions.test_stratified_tiny_budget_cannot_persist_zero_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 25, in test_stratified_tiny_budget_cannot_persist_zero_support
+    with self.assertRaises(ValueError):s.create_block('v','b',['0','1'],T,1,'balanced_prediction')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_zero_and_fractional_budgets_rejected_before_persistence (test_audit_regressions.AuditRegressions.test_zero_and_fractional_budgets_rejected_before_persistence) (b=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_regressions.py", line 31, in test_zero_and_fractional_budgets_rejected_before_persistence
+    with self.subTest(b=b),self.assertRaises(ValueError):s.create_block('v','b',['0','1'],T,b)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.174s
+
+FAILED (failures=15, errors=2)

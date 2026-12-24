@@ -1,0 +1,137 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --card: #ffffff;
+  --raised: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --link: #4f46e5;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --chart-1: #6366f1;
+  --chart-2: #0e7490;
+  --chart-3: #b45309;
+  --chart-4: #be185d;
+  --chart-5: #047857;
+  --scrim: rgb(2 6 23 / 0.5);
+}
+.dark {
+  color-scheme: dark;
+  --background: #0b0f19;
+  --card: #121826;
+  --raised: #1a2233;
+  --border: #273044;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --link: #818cf8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --chart-1: #6366f1;
+  --chart-2: #06b6d4;
+  --chart-3: #f59e0b;
+  --chart-4: #ec4899;
+  --chart-5: #10b981;
+  --scrim: rgb(0 0 0 / 0.65);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply m-0 bg-background font-sans text-sm text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button,
+  a,
+  input,
+  select {
+    @apply transition-colors duration-150;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--primary);
+    color: white;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+  input[type="date"] {
+    min-width: 0;
+  }
+}
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+  .fade-in {
+    animation: fade-in 180ms ease-out;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.recharts-wrapper:focus {
+  outline-offset: 4px;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

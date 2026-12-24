@@ -1,0 +1,92 @@
+{
+  "completed_at": "2026-12-24T17:57:23.704205+00:00",
+  "repetitions_per_scenario": 100,
+  "scenarios": [
+    {
+      "scenario": "known_outcome_delay",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "heavy_delay",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "never_returned",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "tiny_budget",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "rare_errors",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "sudden_drift",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 996,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "shared_outage_safe",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    },
+    {
+      "scenario": "zero_budget",
+      "runs": 100,
+      "runs_with_any_miscoverage": 0,
+      "runs_with_any_wrong_decision": 0,
+      "decisions": 1000,
+      "abstentions": 1000,
+      "miscoverage_rate_upper95": 0.029513049607039935,
+      "wrong_decision_rate_upper95": 0.029513049607039935
+    }
+  ],
+  "assumption_violation": {
+    "miscoverage": false,
+    "any_wrong_decision": false
+  },
+  "interpretation": "Pointwise Monte Carlo upper bounds for run-level events, not proof or simultaneous bounds across scenarios. Abstention counts retained. Validity remains conditional on the assumptions.",
+  "no_tuning": "Scenario definitions and seeds saved before execution; no parameter selection from observed failure rates."
+}

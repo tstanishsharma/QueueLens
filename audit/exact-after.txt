@@ -1,0 +1,1 @@
+{'populations': 64, 'complete_draws': 576, 'pending_label_cases': 9216, 'mean_estimate_matches_population': True, 'mean_estimated_variance_matches_exact_sampling_variance': True, 'pending_bounds_contain_complete_sample_estimate': True, 'scope': 'Six binary outcomes, two strata of size three, two reviews per stratum'}

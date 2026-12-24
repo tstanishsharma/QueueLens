@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueueLens · Review monitoring</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#19323b;font:16px/1.5 system-ui}header{background:#173944;color:white;padding:22px 5vw;display:flex;justify-content:space-between}header a{color:#bfe5da}main{max-width:1000px;margin:36px auto;padding:0 24px}h1{font-size:30px;margin-bottom:8px}form,.panel{background:white;padding:24px;border:1px solid #d8e3e3;border-radius:10px;margin:24px 0}form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:flex;flex-direction:column;gap:5px}input,button,select,textarea{font:inherit;padding:11px;border:1px solid #9fb6bb;border-radius:5px}button{background:#087b70;color:white;cursor:pointer}button:disabled{opacity:.6}#error{color:#a72c29}dl{display:grid;grid-template-columns:1fr 1fr;gap:15px}dt{color:#526d74}dd{font-size:24px;margin:0}progress{width:100%;height:20px}#status{font-size:24px;font-weight:600}@media(max-width:600px){form,dl{grid-template-columns:1fr}}
+input[type=checkbox]{width:22px;height:22px;justify-self:start}label{min-width:0}input,textarea,select{width:100%;min-width:0}pre{max-width:100%}</style>
+<header><strong>QueueLens · Operational tools</strong><nav><a href="/" style="margin-right:24px">Monitoring overview</a><a href="/docs">API reference</a></nav></header>
+<main><details class="panel"><summary>API access</summary>
+<form id="api-access"><label>API token, if enabled on the server<input name="token" type="password" autocomplete="off"></label><button>Use token in this tab</button></form>
+<p id="api-access-status" role="status"></p></details><h1>Review monitoring</h1><p>Retrospective event-time view. Imported timestamps reconstruct events and do not establish what the service knew then. Scheduled plans use ingestion-time cutoffs.</p>
+<details class="panel" id="research-panel"><summary>Delay-sensitive research monitoring</summary>
+<p>Monitor sealed prediction cohorts at fixed look times. The worker issues certificates automatically. Completion forecasts guide review allocation; they do not establish statistical assumptions.</p>
+<form id="research-register">
+<label>Protocol ID<input name="protocol_id" value="research-v1" required maxlength="128"></label>
+<label>Review budget per cohort<input name="review_budget" type="number" value="20" min="0" max="1000" required></label>
+<label>Database family budget<input name="family_budget" type="number" value="1000" min="0" required></label>
+<label>Look spacing in seconds<input name="look_seconds" type="number" value="5" min="1" required></label>
+<label>Error threshold (%)<input name="threshold" type="number" value="30" min="0" max="100" required></label>
+<label>Seed<input name="seed" type="number" value="0" step="1" required></label>
+<label><span>Fit censored arrival forecast</span><input type="checkbox" name="arrival_model_enabled" checked></label>
+<label><span>Enable delay correction</span><input type="checkbox" name="delay_correction_enabled" checked></label>
+<label><span>Enable anytime spending</span><input type="checkbox" name="anytime_enabled" checked></label>
+<label><span>Allocate for threshold resolution</span><input type="checkbox" name="decision_allocation_enabled" checked></label>
+<label>Completion assumption<select name="response_contract"><option value="arbitrary">Arbitrary or dependent completion (conservative)</option><option value="conditionally_independent">Conditionally independent completion (requires justification)</option></select></label>
+<label>Completion-probability ratio bound Gamma, blank for unbounded<input name="gamma" type="number" value="4" min="1" step="any"></label>
+<label style="grid-column:1/-1">Optional asserted completion rates as JSON, correct then incorrect. Leave {} unless justified.
+<textarea name="completion_rates" rows="2">{}</textarea></label>
+<button>Register immutable protocol</button></form>
+<p>Family alpha is 5% across protocol versions, cohorts and looks. A new protocol cannot reset the family budget or alpha. With anytime disabled, only look 1 is authorized. Gamma is an assumption, not an estimated probability.</p>
+<form id="research-admit"><label>Model version<input name="model_version" required></label><label>Cohort ID<input name="cohort_id" required></label>
+<label style="grid-column:1/-1">Prediction IDs separated by commas<textarea name="event_ids" rows="2" required></textarea></label><button>Admit cohort and reserve reviews</button></form>
+<button type="button" id="research-refresh">Refresh research status</button>
+<p id="research-feedback" role="status"></p><div id="research-results" aria-live="polite"></div>
+</details>
+
+<details class="panel"><summary>Import predictions from CSV</summary>
+<p>Required columns are model_version, event_id, event_time and probability. Timestamps must include a timezone. Limit 10,000 rows and 5 MB.</p>
+<form id="csv-import"><label>Prediction file<input type="file" name="file" accept=".csv,text/csv" required></label><button>Import predictions</button></form>
+<p id="import-result" role="status"></p></details>
+<details class="panel"><summary>Create a review batch</summary>
+<form id="create-batch">
+<label>Model version<input name="model_version" required></label>
+<label>Batch ID<input name="block_id" required></label>
+<label>Prediction IDs, separated by commas<textarea name="event_ids" required rows="3"></textarea></label>
+<label>Request time in UTC<input name="request_time" type="datetime-local" step="1" required></label>
+<label>Review budget<input name="budget" type="number" min="1" step="1" value="4" required></label>
+<label>Review policy<select name="policy"><option value="uniform">Uniform</option><option value="balanced_prediction">Stratified</option><option value="adaptive">Adaptive</option></select></label>
+<label>Random seed<input name="seed" type="number" step="1" value="0" required></label>
+<label>Adaptive history weight<input name="history_weight" type="number" min="0" max="1" step=".1" value="1" required></label>
+<button>Create review batch</button>
+</form><p id="batch-feedback" role="status"></p>
+<pre id="batch-selection" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</details>
+<details class="panel"><summary>Import review labels from CSV</summary>
+<p>Required columns are model_version, event_id, arrival_time and label. An optional revision column defaults to 1. Limit 10,000 rows and 5 MB.</p>
+<form id="labels-import"><label>Label file<input type="file" accept=".csv,text/csv" required></label><button>Import labels</button></form>
+<p id="labels-import-result" role="status"></p></details>
+<details class="panel"><summary>Submit a review label</summary>
+<form id="label-form">
+<label>Model version<input name="model_version" required></label>
+<label>Prediction ID<input name="event_id" required></label>
+<label>Correct outcome<select name="label"><option value="0">Class 0</option><option value="1">Class 1</option></select></label>
+<label>Label arrival time in UTC<input name="arrival_time" type="datetime-local" step="1" required></label>
+<label>Revision<input name="revision" type="number" min="1" step="1" value="1" required></label>
+<button>Save review label</button>
+</form><p id="label-feedback" role="status"></p></details>
+<details class="panel"><summary>Review queue</summary>
+<p id="queue-status" role="status"></p><button type="button" id="queue-refresh">Refresh queue</button>
+<form id="queue-enqueue">
+<label>Model version<input name="model_version" required></label>
+<label>Saved review batch<input name="block_id" required></label>
+<label>Review deadline in UTC<input name="deadline" type="datetime-local" required></label>
+<label>Priority<input name="priority" type="number" value="0" step="1" required></label>
+<button>Queue selected reviews</button></form>
+<form id="queue-claim"><label>Reviewer name<input name="worker" value="local-reviewer" required></label>
+<button>Claim next review</button></form>
+<p id="queue-job" role="status"></p>
+<form id="queue-complete" hidden><label>Correct outcome<select name="label"><option value="0">Class 0</option><option value="1">Class 1</option></select></label><button>Complete claimed review</button></form>
+<button type="button" id="queue-release">Return current review to queue</button>
+<p id="queue-feedback" role="status"></p></details>
+<form id="query">
+<label>Model version<input name="version" required value="demo-v1"></label>
+<label>Batch IDs, separated by commas<input name="block" required value="demo-block"></label>
+<label>Replay time in UTC<input name="time" type="datetime-local" step="1" required value="2026-01-01T01:00:00"></label>
+<label>Error threshold (%)<input name="threshold" type="number" min="0" max="100" step=".1" value="30" required></label>
+<label>Decision mode<select name="mode"><option value="single">Single batch (all review policies)</option><option value="rolling">Rolling window (uniform reviews)</option></select></label>
+<label>Rolling sampling bound<select name="bound"><option value="hoeffding">Hoeffding</option><option value="kl">Binary KL (uniform sampling)</option></select></label>
+<button id="submit">Load decision</button>
+</form>
+<p id="error" role="alert"></p>
+<section class="panel" id="result" hidden aria-live="polite">
+<div id="status"></div><p id="explanation"></p>
+<dl><div><dt>Population error bound</dt><dd id="interval"></dd></div><div><dt>Reviews still pending</dt><dd id="pending"></dd></div></dl>
+<progress id="completion" max="100" value="0" aria-label="Review completion"></progress><p id="coverage"></p>
+<button type="button" id="load-diagnostics">Explain incident evidence</button><p id="diagnostics" role="status"></p>
+<button type="button" id="load-signals">Check reviewed-error changes</button><p id="signals" role="status"></p>
+<p id="scope">Bounds use a 5% allowance for this fixed population and draw. Rechecking its immutable pending outcomes is covered by the same completion envelope. Selecting new windows, correcting labels or creating additional plans needs separate justification.</p>
+</section>
+<details class="panel"><summary>Create a monitoring plan</summary>
+<p>Create every target batch first, then register before recording any of their labels. Check times use UTC. The total error allowance is divided equally across the checks.</p>
+<form id="create-plan">
+<label>Plan ID<input name="plan_id" required></label>
+<label>Model version<input name="model_version" required></label>
+<label>Error threshold (%)<input name="threshold" type="number" min="0" max="100" value="30" required></label>
+<label>Total error allowance (%)<input name="alpha" type="number" min="0.001" max="99.999" step="any" value="5" required></label>
+<label>Sampling bound<select name="bound"><option value="hoeffding">Hoeffding</option><option value="kl">Binary KL</option></select></label>
+<label style="grid-column:1/-1">Checks, one per line: UTC timestamp | batch IDs separated by commas
+<textarea name="checks" rows="5" required placeholder="2027-01-01T12:00:00Z | batch-1,batch-2"></textarea></label>
+<button>Create plan</button>
+</form><p id="create-feedback" role="status"></p></details>
+<section class="panel"><h2>Scheduled monitoring</h2>
+<form id="plan-query"><label>Plan ID<input name="plan" required></label><button>Refresh plan</button></form>
+<a id="plan-export" hidden download>Download monitoring report</a>
+<p id="plan-error" role="alert"></p><p id="plan-budget"></p>
+<div style="overflow:auto"><table><thead><tr><th>Check</th><th>UTC time</th><th>State</th><th>Decision or error</th></tr></thead><tbody id="plan-checks"></tbody></table></div>
+</section></main>
+<script>
+function apiFetch(path,options={}){
+ const headers=new Headers(options.headers || {});
+ const token=sessionStorage.getItem('queuelens-token');
+ if(token)headers.set('Authorization','Bearer '+token);
+ return window.fetch(path,{...options,headers});
+}
+document.querySelector('#api-access').addEventListener('submit',event=>{
+ event.preventDefault();
+ const input=event.currentTarget.querySelector('input');
+ if(input.value)sessionStorage.setItem('queuelens-token',input.value);
+ else sessionStorage.removeItem('queuelens-token');
+ input.value='';
+ document.querySelector('#api-access-status').textContent='API access setting saved for this tab.';
+});
+
+const form=document.querySelector('#query');
+let queryGeneration=0;
+function invalidateQuery(){
+ queryGeneration++;
+ document.querySelector('#result').hidden=true;
+ document.querySelector('#diagnostics').textContent='';
+ document.querySelector('#signals').textContent='';
+}
+form.addEventListener('input',invalidateQuery);
+form.addEventListener('change',invalidateQuery);
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const generation=++queryGeneration;
+ const button=document.querySelector('#submit'), error=document.querySelector('#error'), result=document.querySelector('#result');
+ button.disabled=true;error.textContent='';result.hidden=true;
+ document.querySelector('#diagnostics').textContent='';document.querySelector('#signals').textContent='';
+ try{
+  const data=new FormData(form),time=data.get('time');
+
+  const ids=data.get('block').split(',').map(v=>v.trim()).filter(Boolean);
+  let response;
+  if(data.get('mode')==='single'){
+   if(ids.length!==1)throw new Error('Single batch mode needs exactly one batch ID.');
+   const query=new URLSearchParams({as_of:time+'Z',threshold:Number(data.get('threshold'))/100});
+   response=await apiFetch('/v1/blocks/'+encodeURIComponent(data.get('version'))+'/'+encodeURIComponent(ids[0])+'/decision?'+query);
+  }else{
+  response=await apiFetch('/v1/windows/decision',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model_version:data.get('version'),
+    block_ids:data.get('block').split(',').map(v=>v.trim()).filter(Boolean),
+    as_of:time+'Z',threshold:Number(data.get('threshold'))/100,bound:data.get('bound')})
+  });
+  }
+  const value=await response.json();
+  if(!response.ok)throw new Error(typeof value.detail==='string'?value.detail:JSON.stringify(value.detail));
+  if(generation!==queryGeneration)return;
+  const decision=value.decision,risk=value.risk;
+  const descriptions={
+   alert:['Above threshold','The lower error bound exceeds the chosen threshold.'],
+   within_limit:['Within threshold','The upper error bound is at or below the chosen threshold.'],
+   insufficient_evidence:['More evidence needed','The error bounds cross the threshold. Additional reviews may narrow the range.']};
+  const description=descriptions[decision.status];
+  document.querySelector('#status').textContent=description[0];
+  document.querySelector('#explanation').textContent=description[1];
+  document.querySelector('#interval').textContent=(decision.lower*100).toFixed(1)+'% – '+(decision.upper*100).toFixed(1)+'%';
+  document.querySelector('#pending').textContent=risk.pending;
+  const completed=value.review_count-risk.pending;
+  document.querySelector('#completion').value=100*completed/value.review_count;
+  document.querySelector('#coverage').textContent=completed+' of '+value.review_count+' requested reviews received.';
+  result.hidden=false;
+ }catch(exception){error.textContent=exception.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#plan-query').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button');
+ document.querySelector('#plan-error').textContent='';
+ document.querySelector('#plan-checks').replaceChildren();
+ document.querySelector('#plan-budget').textContent='';
+ document.querySelector('#plan-export').hidden=true;
+ button.disabled=true;
+ try{
+  const response=await apiFetch('/v1/plans/'+encodeURIComponent(new FormData(form).get('plan')));
+  const plan=await response.json();
+  if(!response.ok)throw new Error(plan.detail || 'Could not load plan');
+  document.querySelector('#plan-budget').textContent=
+   'Total error allowance '+(100*plan.alpha).toFixed(2)+'%, allocated as '+
+   (100*plan.alpha_per_check).toFixed(3)+'% per check.';
+  document.querySelector('#plan-export').href='/v1/plans/'+encodeURIComponent(plan.plan_id)+'/report';
+  document.querySelector('#plan-export').hidden=false;
+  for(const check of plan.checks){
+   const row=document.createElement('tr');
+   const message=check.result?check.result.decision.status:check.failure?check.failure.error:'Awaiting check';
+   for(const value of [check.index,check.as_of,check.state,message]){
+    const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+   }
+   document.querySelector('#plan-checks').append(row);
+  }
+ }catch(error){document.querySelector('#plan-error').textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#create-plan').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),feedback=document.querySelector('#create-feedback');
+ button.disabled=true;feedback.textContent='';
+ try{
+  const data=new FormData(form);
+  const checks=data.get('checks').trim().split(/\r?\n/).filter(line=>line.trim()).map((line,index)=>{
+   const parts=line.split('|');
+   if(parts.length!==2)throw new Error('Check '+(index+1)+' needs a UTC timestamp, | and batch IDs.');
+   const time=parts[0].trim();
+   if(!time.endsWith('Z')||!Number.isFinite(Date.parse(time)))throw new Error('Check '+(index+1)+' needs a UTC timestamp ending in Z.');
+   return {as_of:time,block_ids:parts[1].split(',').map(id=>id.trim()).filter(Boolean)};
+  });
+  const response=await apiFetch('/v1/plans',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({plan_id:data.get('plan_id'),model_version:data.get('model_version'),checks,
+    threshold:Number(data.get('threshold'))/100,alpha:Number(data.get('alpha'))/100,bound:data.get('bound')})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  feedback.textContent='Plan saved with '+result.checks+' checks.';
+  document.querySelector('#plan-query input[name="plan"]').value=result.plan_id;
+  document.querySelector('#plan-query').requestSubmit();
+ }catch(error){feedback.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#load-signals').addEventListener('click',async()=>{
+ const generation=queryGeneration;
+ const button=document.querySelector('#load-signals'),target=document.querySelector('#signals');
+ button.disabled=true;
+ try{
+  const data=new FormData(document.querySelector('#query'));
+  const response=await apiFetch('/v1/windows/change-signals',{method:'POST',
+   headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    model_version:data.get('version'),block_ids:data.get('block').split(',').map(v=>v.trim()).filter(Boolean),
+    as_of:data.get('time')+'Z'})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  if(generation!==queryGeneration)return;
+  target.textContent=result.signals.length+' ADWIN change signals across '+result.reviews_seen+
+   ' returned reviews. Selection and review delays can affect this signal.';
+ }catch(error){target.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#csv-import').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),target=document.querySelector('#import-result');
+ button.disabled=true;target.textContent='';
+ try{
+  const file=form.querySelector('input').files[0];
+  if(file.size>5000000)throw new Error('File exceeds 5 MB.');
+  const response=await apiFetch('/v1/predictions/csv',{method:'POST',headers:{'Content-Type':'text/csv'},body:await file.text()});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  target.textContent=result.created+' predictions added, '+result.reused+' identical records reused.';
+ }catch(error){target.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#create-batch').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),target=document.querySelector('#batch-feedback');
+ button.disabled=true;target.textContent='';document.querySelector('#batch-selection').textContent='';
+ try{
+  const data=new FormData(form),version=data.get('model_version'),block=data.get('block_id');
+  const body={model_version:version,block_id:block,
+   event_ids:data.get('event_ids').split(',').map(v=>v.trim()).filter(Boolean),
+   request_time:data.get('request_time')+'Z',budget:Number(data.get('budget')),
+   policy:data.get('policy'),seed:Number(data.get('seed')),history_weight:Number(data.get('history_weight'))};
+  const response=await apiFetch('/v1/blocks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  target.textContent='Saved '+result.selections.length+' review requests.';
+  document.querySelector('#batch-selection').textContent=result.selections.map(a=>a.event_id+' · selection probability '+a.inclusion_probability.toFixed(4)).join('\n');
+  const query=document.querySelector('#query');
+  query.elements.version.value=version;query.elements.block.value=block;
+  query.elements.time.value=data.get('request_time');query.elements.mode.value='single';
+ }catch(error){target.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#label-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),target=document.querySelector('#label-feedback');
+ button.disabled=true;target.textContent='';
+ try{
+  const data=new FormData(form);
+  const response=await apiFetch('/v1/labels',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model_version:data.get('model_version'),event_id:data.get('event_id'),
+    label:Number(data.get('label')),arrival_time:data.get('arrival_time')+'Z',revision:Number(data.get('revision'))})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  target.textContent=result.created?'Review label saved.':'Identical review label already saved.';
+ }catch(error){target.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#labels-import').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),target=document.querySelector('#labels-import-result');
+ button.disabled=true;target.textContent='';
+ try{
+  const file=form.querySelector('input').files[0];
+  if(file.size>5000000)throw new Error('File exceeds 5 MB.');
+  const response=await apiFetch('/v1/labels/csv',{method:'POST',headers:{'Content-Type':'text/csv'},body:await file.text()});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  target.textContent=result.created+' labels added, '+result.reused+' identical records reused.';
+ }catch(error){target.textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+async function queueRequest(path,body){
+ const response=await apiFetch('/v1/reviews/'+path,body?{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+ const result=await response.json();
+ if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+ return result;
+}
+async function refreshQueue(){
+ const result=await queueRequest('status');
+ document.querySelector('#queue-status').textContent=result.active+' / '+result.capacity+
+  ' active, '+result.counts.done+' completed, '+result.counts.failed+' failed, '+result.overdue+' overdue.';
+}
+document.querySelector('#queue-refresh').addEventListener('click',()=>{
+ refreshQueue().catch(error=>document.querySelector('#queue-feedback').textContent=error.message);
+});
+document.querySelector('#queue-enqueue').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+ try{
+  const data=new FormData(event.currentTarget);
+  const result=await queueRequest('enqueue',{model_version:data.get('model_version'),
+   block_id:data.get('block_id'),deadline:data.get('deadline')+'Z',priority:Number(data.get('priority'))});
+  document.querySelector('#queue-feedback').textContent=result.created+' queued, '+result.reused+' already present.';
+  await refreshQueue();
+ }catch(error){document.querySelector('#queue-feedback').textContent=error.message;}
+ finally{button.disabled=false;}
+});
+let leasedReview=null;
+document.querySelector('#queue-claim').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+ try{
+  if(leasedReview)throw new Error('Complete the current review before claiming another.');
+  const result=await queueRequest('claim',{worker:new FormData(event.currentTarget).get('worker'),lease_seconds:300});
+  leasedReview=result.job;
+  document.querySelector('#queue-complete').hidden=!leasedReview;
+  document.querySelector('#queue-job').textContent=leasedReview?
+   leasedReview.model_version+' / '+leasedReview.event_id+' · lease expires '+leasedReview.lease_until:'No reviews available.';
+  await refreshQueue();
+ }catch(error){document.querySelector('#queue-feedback').textContent=error.message;}
+ finally{button.disabled=false;}
+});
+document.querySelector('#queue-complete').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+ try{
+  await queueRequest('complete',{model_version:leasedReview.model_version,event_id:leasedReview.event_id,
+   token:leasedReview.token,label:Number(new FormData(event.currentTarget).get('label'))});
+  leasedReview=null;document.querySelector('#queue-complete').hidden=true;
+  document.querySelector('#queue-job').textContent='Review completed.';
+  await refreshQueue();
+ }catch(error){document.querySelector('#queue-feedback').textContent=error.message;}
+ finally{button.disabled=false;}
+});
+document.querySelector('#load-diagnostics').addEventListener('click',async()=>{
+ const generation=queryGeneration;
+ const button=document.querySelector('#load-diagnostics');button.disabled=true;
+ try{
+  const data=new FormData(document.querySelector('#query'));
+  const response=await apiFetch('/v1/windows/diagnostics',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model_version:data.get('version'),block_ids:data.get('block').split(',').map(v=>v.trim()).filter(Boolean),
+    as_of:data.get('time')+'Z',threshold:Number(data.get('threshold'))/100})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:JSON.stringify(result.detail));
+  if(generation!==queryGeneration)return;
+  document.querySelector('#diagnostics').textContent=result.assessment.replaceAll('_',' ')+
+   '. '+result.returned+' reviews received; '+result.pending+' pending. '+result.causal_conclusion;
+ }catch(error){document.querySelector('#diagnostics').textContent=error.message;}
+ finally{button.disabled=false;}
+});
+
+document.querySelector('#queue-release').addEventListener('click',async()=>{
+ const button=document.querySelector('#queue-release');button.disabled=true;
+ try{
+  if(!leasedReview)throw new Error('No active review in this page.');
+  await queueRequest('fail',{model_version:leasedReview.model_version,event_id:leasedReview.event_id,
+   token:leasedReview.token,message:'Reviewer returned the task'});
+  document.querySelector('#queue-feedback').textContent='Review returned according to its retry limit.';
+ }catch(error){document.querySelector('#queue-feedback').textContent=error.message;}
+ finally{
+  leasedReview=null;document.querySelector('#queue-complete').hidden=true;
+  document.querySelector('#queue-job').textContent='No review held by this page.';
+  button.disabled=false;
+ }
+});
+
+document.querySelector('#plan-export').addEventListener('click',async event=>{
+ event.preventDefault();
+ const target=document.querySelector('#plan-error');
+ try{
+  const response=await apiFetch(event.currentTarget.href);
+  if(!response.ok){
+   const value=await response.json();
+   throw new Error(value.detail || 'Report download failed');
+  }
+  const url=URL.createObjectURL(await response.blob());
+  const link=document.createElement('a');
+  link.href=url;link.download='queuelens-monitor-report.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(error){target.textContent=error.message;}
+});
+let researchProtocol=null;
+let researchRefreshGeneration=0;
+async function researchFetch(path,body){
+ const response=await apiFetch('/v1/research/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const value=await response.json();
+ if(!response.ok)throw new Error(typeof value.detail==='string'?value.detail:JSON.stringify(value.detail));
+ return value;
+}
+function researchMessage(text){document.querySelector('#research-feedback').textContent=text;}
+async function refreshResearch(){
+ if(!researchProtocol)researchProtocol=document.querySelector('#research-register [name=protocol_id]').value;
+ const generation=++researchRefreshGeneration,pid=researchProtocol;
+ const status=await researchFetch('protocols/'+encodeURIComponent(pid));
+ if(generation!==researchRefreshGeneration||pid!==researchProtocol)return;
+ const target=document.querySelector('#research-results');target.replaceChildren();
+ const summary=document.createElement('p');summary.textContent='Protocol version '+status.version_index+' · family reviews spent '+status.family_spent+' · remaining '+status.family_remaining+'. '+status.scope;target.append(summary);
+ const flags=document.createElement('p');flags.textContent='Registered switches: '+['arrival_model_enabled','delay_correction_enabled','anytime_enabled','decision_allocation_enabled'].map(k=>k.replaceAll('_',' ')+': '+(status.config[k]?'on':'off')).join(' · ');target.append(flags);
+ if(Object.keys(status.config.completion_rates).length){const rates=document.createElement('p');rates.textContent='Asserted rates per second, correct then incorrect: '+JSON.stringify(status.config.completion_rates);target.append(rates);}
+ for(const cohort of status.cohorts){
+  const section=document.createElement('section');section.className='panel';
+  const title=document.createElement('strong');title.textContent=cohort.cohort_id+' · '+cohort.model_version;section.append(title);
+  const issued=cohort.latest;
+  if(!issued){const p=document.createElement('p');p.textContent='Waiting for the first authorized look. '+cohort.budget+' reviews reserved.';section.append(p);}
+  else{
+   const c=issued.result;
+   const lines=cohort.current_use_suspended?['Current use suspended: a corrected label changed the fixed-loss target. Historical certificate retained for replay.']: [
+    c.status.replaceAll('_',' ')+' · interval '+(c.lower*100).toFixed(2)+'% – '+(c.upper*100).toFixed(2)+'%',
+    'Pending selected labels at this look: '+c.pending,
+    c.raw_model_conditional_estimate===null?'Point estimate not identified.':('Raw model-conditional estimate: '+c.raw_model_conditional_estimate.toFixed(4)+' · '+c.estimate_basis),
+    'Assumption: '+c.assumption,
+    'Gamma assumption: '+(c.gamma===null?'unbounded':c.gamma)+' · completion bands: '+(c.completion_band_source || 'not applicable'),
+    'Reason: '+c.reason,
+    c.frontier?('Gamma frontier: '+(c.frontier.kind==='unbounded'?'unbounded':c.frontier.value.toFixed(3)+' ('+c.frontier.kind.replaceAll('_',' ')+')')+'. This describes assumption robustness, not a probability.'):'Gamma frontier unavailable.',
+   ];
+   lines.push('Look '+issued.look_index+' as of '+issued.as_of+' · input watermark '+issued.knowledge_watermark+' · decision '+issued.sequence);
+   for(const text of lines){const p=document.createElement('p');p.textContent=text;section.append(p);}
+   const button=document.createElement('button');button.type='button';button.textContent='Verify decision replay';
+   button.addEventListener('click',async()=>{button.disabled=true;try{const r=await researchFetch('decisions/'+issued.sequence+'/replay');researchMessage('Decision '+issued.sequence+' replay '+(r.reproduced?'verified.':'failed.'));}catch(e){researchMessage(e.message);}finally{button.disabled=false;}});section.append(button);
+  }
+  target.append(section);
+ }
+}
+document.querySelector('#research-register').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+ try{
+  const f=event.currentTarget,d=new FormData(f),cfg={};
+  for(const name of ['arrival_model_enabled','delay_correction_enabled','anytime_enabled','decision_allocation_enabled'])cfg[name]=f.elements[name].checked;
+  for(const name of ['review_budget','family_budget','look_seconds','seed'])cfg[name]=Number(d.get(name));
+  cfg.threshold=Number(d.get('threshold'))/100;cfg.response_contract=d.get('response_contract');cfg.gamma=d.get('gamma')===''?null:Number(d.get('gamma'));cfg.completion_rates=JSON.parse(d.get('completion_rates'));
+  const pid=d.get('protocol_id');await researchFetch('protocols',{protocol_id:pid,config:cfg});researchProtocol=pid;
+  researchMessage('Protocol registered. Create a cohort using predictions whose labels have not been ingested.');await refreshResearch();
+ }catch(e){researchMessage(e.message);}finally{button.disabled=false;}
+});
+document.querySelector('#research-admit').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
+ try{
+  if(!researchProtocol)throw new Error('Register or refresh a protocol first.');
+  const d=new FormData(event.currentTarget);
+  const c=await researchFetch('protocols/'+encodeURIComponent(researchProtocol)+'/cohorts',{cohort_id:d.get('cohort_id'),model_version:d.get('model_version'),event_ids:d.get('event_ids').split(',').map(x=>x.trim()).filter(Boolean)});
+  researchMessage('Cohort admitted: '+c.budget+' reviews reserved atomically. Selected IDs: '+c.allocation.candidates.filter(x=>x.selected).map(x=>x.event_id).join(', '));
+  await refreshResearch();
+ }catch(e){researchMessage(e.message);}finally{button.disabled=false;}
+});
+document.querySelector('#research-refresh').addEventListener('click',()=>{researchProtocol=document.querySelector('#research-register [name=protocol_id]').value;refreshResearch().catch(e=>researchMessage(e.message));});
+setInterval(()=>{if(researchProtocol&&document.querySelector('#research-panel').open)refreshResearch().catch(e=>researchMessage(e.message));},5000);
+
+</script></html>

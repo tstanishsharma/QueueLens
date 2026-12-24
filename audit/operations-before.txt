@@ -1,0 +1,49 @@
+test_external_same_outcome_racing_completion_is_idempotent (test_audit_operations.OperationRegressions.test_external_same_outcome_racing_completion_is_idempotent) ... ERROR
+test_failed_job_reconciles_later_external_outcome (test_audit_operations.OperationRegressions.test_failed_job_reconciles_later_external_outcome) ... FAIL
+test_plan_rejects_check_before_requested_batch (test_audit_operations.OperationRegressions.test_plan_rejects_check_before_requested_batch) ... FAIL
+test_plan_rejects_overlapping_populations_at_registration (test_audit_operations.OperationRegressions.test_plan_rejects_overlapping_populations_at_registration) ... FAIL
+
+======================================================================
+ERROR: test_external_same_outcome_racing_completion_is_idempotent (test_audit_operations.OperationRegressions.test_external_same_outcome_racing_completion_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_operations.py", line 16, in test_external_same_outcome_racing_completion_is_idempotent
+    self.assertEqual(s.complete('v','x',j['token'],1),dict(created=False,state='done'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/QueueLens-audit/src/queuelens/queue.py", line 119, in complete
+    created=self._record_label(LabelEvent(version,event_id,now,label))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/QueueLens-audit/src/queuelens/eventlog.py", line 196, in _record_label
+    raise EventConflict(f"label revision already exists with different contents: {values[:3]}")
+queuelens.eventlog.EventConflict: label revision already exists with different contents: ('v', 'x', 1)
+
+======================================================================
+FAIL: test_failed_job_reconciles_later_external_outcome (test_audit_operations.OperationRegressions.test_failed_job_reconciles_later_external_outcome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_operations.py", line 24, in test_failed_job_reconciles_later_external_outcome
+    self.assertEqual(s.status()['counts']['done'],1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_plan_rejects_check_before_requested_batch (test_audit_operations.OperationRegressions.test_plan_rejects_check_before_requested_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_operations.py", line 29, in test_plan_rejects_check_before_requested_batch
+    with self.assertRaises(ValueError):s.register_plan('p','v',[dict(as_of=(now+timedelta(hours=1)).isoformat(),block_ids=['b'])])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_plan_rejects_overlapping_populations_at_registration (test_audit_operations.OperationRegressions.test_plan_rejects_overlapping_populations_at_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/QueueLens-audit/tests/test_audit_operations.py", line 35, in test_plan_rejects_overlapping_populations_at_registration
+    with self.assertRaises(ValueError):s.register_plan('p','v',[dict(as_of=(now+timedelta(hours=1)).isoformat(),block_ids=['a','b'])])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.088s
+
+FAILED (failures=3, errors=1)

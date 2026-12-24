@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+    "uvicorn": "0.52.1",
+    "starlette": "1.6.0",
+    "httpx": "0.28.1",
+    "h11": "0.16.0",
+    "anyio": "4.14.2",
+    "playwright": "1.62.0"
+  },
+  "scope": "Actual host verification dependencies. Docker resolves its own dependency set. Seeds and source/runtime records do not imply native Windows verification."
+}

@@ -1,0 +1,51 @@
+{
+  "scenario": {
+    "name": "known_delay",
+    "seed": 0,
+    "population": 12,
+    "budget": 4,
+    "cohorts": 1,
+    "looks": 2,
+    "initial_error": 0.1,
+    "later_error": 0.65,
+    "delay": "exponential",
+    "correct_rate": 0.5,
+    "error_rate": 0.1,
+    "response_contract": "arbitrary",
+    "known_rates": false,
+    "gamma": null,
+    "adaptive_allocation": false,
+    "arrival_model": true,
+    "anytime": true,
+    "correction": true
+  },
+  "all_intervals_cover": true,
+  "any_wrong_decision": false,
+  "replays": true,
+  "review_spend": 4,
+  "decisions": [
+    {
+      "cohort": "0",
+      "look": 1,
+      "true_error": 0.0,
+      "lower": 0.0,
+      "upper": 1.0,
+      "status": "insufficient_evidence",
+      "pending": 2,
+      "mode": "baseline_completion_envelope",
+      "covered": true
+    },
+    {
+      "cohort": "0",
+      "look": 2,
+      "true_error": 0.0,
+      "lower": 0.0,
+      "upper": 1.0,
+      "status": "insufficient_evidence",
+      "pending": 1,
+      "mode": "baseline_completion_envelope",
+      "covered": true
+    }
+  ],
+  "assumptions_intentionally_violated": false
+}
