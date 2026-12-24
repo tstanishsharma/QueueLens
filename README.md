@@ -1,160 +1,342 @@
-# QueueLens 0.4.0
+# QueueLens
 
-**First-time Windows setup and GitHub upload:**
-[complete step-by-step guide](docs/WINDOWS_COMPLETE_SETUP.md).
+### Classifier monitoring when reviews are selective and feedback arrives late.
 
-The default page is now a responsive React dashboard with clearly labelled demo
-and live modes. [Dashboard setup and development](frontend/README.md) explains
-the new UI. Existing scientific and review forms remain at `/tools`. Compiled
-assets are included, so normal Python/Windows launch does not require Node.
+QueueLens helps ML teams answer: **Is the model's error above our threshold, or
+are we still waiting for enough feedback to tell?**
 
-QueueLens now includes the approved delay-sensitivity research mechanism alongside
-the audited baseline. Start with [research-engine operation](docs/RESEARCH_ENGINE.md)
-and [the Windows guide](START_HERE_WINDOWS.md). Verification and limitations are
-recorded in [Phase 2/3 status](audit/PHASE_2_3_STATUS.md).
+It records how reviews were selected, tracks missing labels, and produces
+threshold decisions with explicit uncertainty and assumptions. A React dashboard
+connects those decisions to the review queue and their replayable evidence.
 
-The new mechanism is implemented, but scientific novelty, patentability and
-production readiness remain unverified. Its tighter intervals require explicit
-completion assumptions. The default arbitrary-completion contract remains
-conservative. Historical result files are not current validation evidence.
+**Version 0.4.0 · Research preview · Python + FastAPI · React + TypeScript**
 
-QueueLens estimates classifier error when only some predictions are reviewed and
-labels arrive late. It records how reviews were selected, tracks pending labels,
-and supports decisions to alert, stay within a limit or request more evidence.
+[Quick start](#quick-start) · [How it works](#how-it-works) ·
+[Research mechanism](#research-mechanism) · [Development](#development) ·
+[Documentation](#documentation)
 
-Start with [the Windows guide](START_HERE_WINDOWS.md).
+![QueueLens dark dashboard with KPI cards, review trends, cohort table and activity feed](audit/frontend-review/dark-1440.png)
 
-## Run locally
+*The screenshot uses labelled illustrative demo data. It is not a measured model-performance result.*
 
-```bash
-python -m pip install .
-python examples/seed_dashboard.py
-queuelens
+<details>
+<summary>View the light theme and mobile layout</summary>
+
+![QueueLens light dashboard](audit/frontend-review/light-1440.png)
+
+![QueueLens mobile dashboard](audit/frontend-review/dark-375.png)
+
+</details>
+
+## Why QueueLens?
+
+In a reviewed prediction stream, the labels available today can differ from the
+population you want to assess. Some predictions are selected more often, some
+reviews take longer, and incorrect predictions may have a different completion
+pattern. Treating returned reviews as a representative sample can mislead.
+
+QueueLens preserves selection and timing information, keeps pending feedback
+visible, and reports uncertainty instead of forcing a decision when evidence is
+insufficient. Its research target is the error of fixed predictions in sealed
+cohorts, rather than an unrestricted claim about future production performance.
+
+## What is included
+
+- **Monitoring workspace:** four KPI cards, review-progress charts, cohort
+  breakdown, activity feed and cohort details.
+- **Working dashboard controls:** date ranges, search, sorting, pagination, CSV
+  export, dark/light themes and responsive navigation.
+- **Review operations:** recorded sampling probabilities, budget accounting,
+  durable review jobs, expiring claims, retries and feedback ingestion.
+- **Delay-sensitive monitoring:** censored arrival forecasts, explicit completion
+  assumptions, sensitivity bounds and repeated-look error spending.
+- **Decision evidence:** versioned configurations, fixed seeds, persisted decision
+  snapshots and replay against a hash-linked append-only ledger.
+- **Existing baseline:** retained operational forms, estimators and optional
+  River/ADWIN experiments.
+
+## Quick start
+
+**Run the following commands from the extracted project root** — the folder
+containing `pyproject.toml`, `src`, `frontend` and `tests`.
+
+Use **Python 3.12** to match the verified Python environment. Python 3.14 is not
+required. Internet access is needed to install dependencies. **Node.js is not
+needed to run the included compiled dashboard.**
+
+### Windows — Command Prompt
+
+```bat
+py -3.12 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+python -m pip install -e ".[verify]"
+python -m pip check
+python -m unittest discover -s tests -v
+python examples\seed_dashboard.py
+python -m queuelens.launch --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000 after startup. The launcher runs the API and scheduled
-worker together. On Windows, `launch_windows.bat` installs the ml extra, performs the setup and seeds
-the example automatically. Stop with Ctrl+C.
+### Linux / macOS
 
-The synthetic demonstration uses model `demo-v1` and batch `demo-block`.
-Replay at UTC `2026-01-01T00:00` for pending labels or
-`2026-01-01T01:00` for completed reviews.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[verify]"
+python -m pip check
+python -m unittest discover -s tests -v
+python examples/seed_dashboard.py
+python -m queuelens.launch --host 127.0.0.1 --port 8000
+```
 
-## Application workflow
+The automated runtime checks were performed on Linux; macOS is not independently
+verified. Stop and inspect any failed installation or test before continuing.
 
-1. Import predictions from CSV or the API.
-2. Select a review batch using uniform, stratified or adaptive allocation.
-3. Submit selected review outcomes individually or in an atomic CSV/JSON batch.
-4. Inspect population error bounds at a chosen replay time.
-5. Create every target batch, then register a future plan before recording any target labels.
-6. Inspect completed worker decisions and download the plan report.
+Wait for application startup to complete, then open:
 
-The dashboard shows a single adaptive or stratified batch using Hoeffding bounds.
-Rolling windows require uniform sampling over disjoint blocks. Binary KL also
-requires equal sampling fractions. A schedule divides its total error allowance
-equally among prespecified checks. Model predictions are fixed during each
-evaluation. Independent review of the mathematical assumptions remains pending.
+| Page | Local address |
+| --- | --- |
+| Dashboard | http://127.0.0.1:8000/ |
+| Operational and research forms | http://127.0.0.1:8000/tools |
+| Interactive API documentation | http://127.0.0.1:8000/docs |
+| Health check | http://127.0.0.1:8000/health |
 
-Install optional experiment tools with `python -m pip install ".[ml,verify]"`.
-The ml extra supplies River and enables the ADWIN control. ADWIN reports changes
-in observed reviewed error. Label selection and delays affect that signal.
+**Keep the terminal open.** The launcher runs both the API and the scheduled
+worker. Press **Ctrl+C** to stop them. These addresses work only on the computer
+running the application; a GitHub repository does not host the server.
 
-## Development checks
+For first-time installation and troubleshooting, see the
+[complete Windows guide](docs/WINDOWS_COMPLETE_SETUP.md).
+
+### Starting again later
+
+Activate the existing environment and run the launcher. No reinstall, test run
+or reseeding is needed just to reopen the app.
+
+```bat
+.venv\Scripts\activate.bat
+python -m queuelens.launch --host 127.0.0.1 --port 8000
+```
+
+The default database is `queuelens.sqlite3` in the working directory. Run from
+the same project folder each time to reuse it.
+
+## Demo data and live data
+
+There are three distinct starting points:
+
+| Mode | What it shows | How to use it |
+| --- | --- | --- |
+| Dashboard demo | Illustrative frontend records | Opens by default; no protocol required |
+| Seeded baseline | Synthetic `demo-v1` / `demo-block` review example | Run `seed_dashboard.py`, then inspect it in `/tools` |
+| Live research | Saved research protocols and issued cohort decisions | Create a protocol and cohort, then use **Connect your API** |
+
+The baseline seed does **not** create a research protocol. A new live database
+can therefore be empty even while the demo dashboard contains charts.
+
+To inspect the seeded baseline, choose model `demo-v1`, batch `demo-block` and
+single-batch mode in `/tools`. Replay at UTC `2026-01-01T00:00` for pending
+reviews or `2026-01-01T01:00` for returned feedback.
+
+The live overview reads saved monitoring evidence. Viewing or refreshing it does
+not issue a new scientific decision. Choose a date range containing the cohort's
+admission date when looking for live records.
+
+## How it works
+
+1. **Record predictions.** Save fixed probabilities, IDs and event timestamps.
+2. **Register a protocol.** Freeze the budget, threshold, look schedule, switches
+   and response assumptions.
+3. **Admit a cohort before ingesting its labels.** Draw reviews, record candidate
+   inclusion probabilities and reserve the review budget.
+4. **Collect feedback.** Import selected labels or complete queued reviews.
+   Pending labels remain visible as incomplete feedback.
+5. **Issue scheduled decisions.** The worker evaluates eligible fixed cutoffs
+   using information available by that cutoff.
+6. **Inspect and replay.** Review the interval, assumption and decision reason,
+   then reproduce the saved decision using its recorded inputs and source version.
+
+Start with the provided two-row prediction/label CSVs for a small workflow check.
+Follow [research-engine operation](docs/RESEARCH_ENGINE.md) for the exact sequence
+and API endpoints. A two-item example is not evidence about future performance.
+
+## Research mechanism
+
+The implemented mechanism combines **delay-sensitivity bounds** with recorded
+review selection and persistent error spending across eligible looks.
+
+| Configuration switch | Role |
+| --- | --- |
+| `arrival_model_enabled` | Fit an advisory forecast from completed and right-censored prior reviews |
+| `delay_correction_enabled` | Enable completion-count inversion when the declared response contract supports it |
+| `anytime_enabled` | Apply the persistent protocol/cohort/look error-spending family |
+| `decision_allocation_enabled` | Search review allocations for predicted unresolved threshold-decision time |
+
+Selection correction remains in place when the switches are off. The original
+arbitrary-delay completion envelope is retained as the baseline/fallback.
+
+**Assumptions are part of every conclusion.** Tighter bounds require the stated
+completion contract and any declared sensitivity restriction. A fitted delay
+forecast does not prove these assumptions. When assumptions do not identify a
+precise answer, bounds can remain wide and the system can abstain.
+
+The target is finite error in sealed cohorts. Label corrections can suspend a
+current certificate. Repeated-look validity depends on the documented spending
+family; exploratory baseline endpoints do not inherit it automatically.
+
+See [assumptions, switches and failure conditions](docs/RESEARCH_ENGINE.md) and
+[mathematical notes](docs/math_notes.md). Novelty, patentability and production
+readiness have not been independently established.
+
+## Development
+
+### Frontend
+
+Use **Node.js 24 LTS** and npm. Keep the Python backend running on port 8000,
+then open a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints, normally `http://127.0.0.1:5173/dashboard/`. Saving
+React or CSS changes refreshes the development page automatically.
+
+Before serving frontend edits through Python:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+The build writes to `src/queuelens/web/dashboard`. Editable Python installs use
+those files directly; reinstall a non-editable package after rebuilding. The
+frontend uses React, TypeScript, Vite, Tailwind CSS, editable shadcn/ui-style Radix
+components, Recharts, Lucide icons and locally bundled Inter fonts.
+
+See the [frontend guide](frontend/README.md) for theme tokens, demo data, API
+validation, proxy configuration and component structure.
+
+### Optional ML tools
+
+From the project root with the Python environment active:
+
+```bash
+python -m pip install -e ".[ml,verify]"
+python -c "import river, numpy, scipy; print('ML dependencies available')"
+```
+
+The ML extra supplies River and the scientific dependencies for experiments and
+ADWIN. ADWIN describes changes in returned-review error; selective feedback and
+delay also influence that signal. It is distinct from the threshold certificate.
+
+Restart the backend after Python changes; the combined launcher does not enable
+automatic backend reload.
+
+## Verification
 
 ```bash
 python -m unittest discover -s tests -v
 python examples/verify_integration.py
 python examples/verify_live_monitor.py
-PYTHONPATH=src python experiments/exact_estimator_check.py
+python examples/verify_research_live.py
 ```
 
-In Windows Command Prompt use `set PYTHONPATH=src` before the last command.
-Browser checks are in `examples/verify_browser.py` and require Playwright and
-Chromium. Set `QUEUELENS_BROWSER` to an explicit browser executable if needed.
+The current patched suite contains **89 tests**. On Windows accounts without
+symbolic-link creation privileges, the link-specific packaging test skips;
+database and secret-file exclusion checks still execute. Timing-sensitive
+regressions use controlled clocks rather than assuming wall-clock ticks advance.
 
-The cloud checks cover HTTP integration, live worker execution, transaction
-rollback, concurrent identical writes, browser workflows, package builds and
-finite-population enumeration. Windows Python 3.14 installation and process
-handling still require a native check. [Release status](RELEASE_STATUS.md)
-records the evidence and remaining scope.
+The dashboard review covered 375, 768, 1024 and 1440-pixel layouts, both themes,
+keyboard interaction, loading/error/empty states, live reads and decision replay.
+Automated accessibility checks are useful evidence, not a complete WCAG audit.
 
-## Experiments and provenance
+Evidence and scope are recorded in:
 
-River provides the models and streaming datasets. The QueueLens modules and
-experiment scripts were developed with AI assistance in this project. Maintain
-a contribution log for student implementation and university submission.
+- [Dashboard verification](audit/dashboard-verification.json)
+- [Research engineering status](audit/PHASE_2_3_STATUS.md)
 
-Recorded runs use `python experiments/run_recorded.py adaptive_comparison.py`.
-Each run preserves a source copy, output log, software metadata and rewritten
-result artifacts. External dataset caches and installed dependencies are shared.
+Earlier reports describe the versions and test counts at their recording dates.
+Historical experiment outputs and synthetic coverage checks are not universal
+validity guarantees or cross-dataset performance benchmarks. Browser checks also
+require Playwright, Chromium and, for `verify_dashboard.py`, installed frontend
+dependencies; consult each verification script before running it.
 
-The current results show conditional benefits from adaptive reviews and losses
-when history becomes stale. Broader evaluations, independent mathematical review
-and novelty assessment remain necessary for a journal manuscript.
-[Research continuation](docs/research_status.md) specifies the remaining work.
+## Project structure
 
-## Containers
+```text
+QueueLens/
+├── frontend/              React dashboard source, theme and build configuration
+├── src/queuelens/         API, storage, review queue and monitoring mechanisms
+│   └── web/dashboard/     Compiled dashboard included with the Python package
+├── tests/                Regression and mathematical implementation checks
+├── examples/             Sample CSVs, demos and integration checks
+├── docs/                 Setup, architecture notes and research assumptions
+├── audit/                Verification evidence, findings and scoped status reports
+├── experiments/          Exploratory scripts and historical result artifacts
+├── pyproject.toml        Python package and dependency configuration
+└── launch_windows.bat    Convenience launcher, including optional ML installation
+```
+
+## Data, access and deployment
+
+QueueLens is a local research application. It binds to loopback by default and
+stores state in SQLite. Stop the services before copying the database for backup.
+The included Git exclusions keep the default database, virtual environment,
+frontend dependencies and local environment files out of new commits.
+
+Optional `QUEUELENS_API_TOKEN` access provides one shared API access level.
+Browser tokens stay in tab session storage. The static UI and API documentation
+remain readable. This is not multi-user authentication or tenant isolation.
+
+Public deployment still requires HTTPS, an appropriate authentication model,
+security review and operational resource/retention policies. The hash-linked
+ledger detects inconsistencies but is not resistant to an administrator rewriting
+the entire chain. Preserve the matching source version when retaining decisions
+for replay.
+
+<details>
+<summary>Optional Docker workflow</summary>
 
 ```bash
 docker build -t queuelens:local .
 docker run --rm -p 127.0.0.1:8000:8000 -v queuelens-data:/data queuelens:local
 ```
 
-The image runs as a non-root user and stores its database in the named volume.
-The container starts empty. Import predictions or use the API to create data.
-The default container runtime includes the API and worker. The ml extra must be
-installed separately to enable River experiments and ADWIN.
+The image runs as a non-root user and keeps its database in the named volume.
+It starts without seeded research data. The default image does not include the
+optional ML extra. Container verification from earlier versions is documented
+separately; it is not evidence that every later configuration was retested.
 
-## Data and access
+</details>
 
-The default service binds to localhost. Optional bearer-token access protects API data routes. Public deployment still needs TLS, tenant isolation, request limits and an independent security review. Incoming bodies are limited to 6 MB before parsing and are still parsed in memory. CSV imports have application limits of 10,000 rows
-and 5 MB. The durable review queue limits active jobs and uses deadline ordering, worker leases and retry limits. Completed records remain in SQLite, so database retention and total-process memory limits require further work.
+## Documentation
 
-Preserve the database by stopping the application before copying it. The
-.gitignore excludes local databases, environments and secrets. A GitHub workflow
-is included for Linux verification when you choose to upload a repository.
+| Guide | Contents |
+| --- | --- |
+| [Complete Windows setup](docs/WINDOWS_COMPLETE_SETUP.md) | Installation, local use, Git workflow and troubleshooting |
+| [Frontend development](frontend/README.md) | Components, theme, data contract and build instructions |
+| [Research engine](docs/RESEARCH_ENGINE.md) | Protocols, assumptions, switches, API sequence and replay |
+| [Mathematical notes](docs/math_notes.md) | Estimation and interval details |
+| [Event log](docs/event-log.md) | Prediction, feedback and replay concepts |
+| [Component status](docs/component_status.md) | Component-level implementation status |
+| [Release status](RELEASE_STATUS.md) | Implemented scope and remaining limitations |
+| [Research continuation](docs/research_status.md) | Further evaluation and independent review needs |
 
-The earlier Decision.md, Blueprint.md and Presentation.md contain research
-proposals beyond the current release. README.md, START_HERE_WINDOWS.md and
-RELEASE_STATUS.md describe the executable application.
+Earlier proposal documents and result artifacts should be read as historical
+material, rather than promises of implemented or validated capabilities.
 
+## Provenance and licensing
 
-## Review queue and incident evidence
+River supplies reused online-learning and streaming-data capabilities. The
+QueueLens-specific monitoring, workflow and dashboard code was developed with AI
+assistance. Research submissions should retain an accurate contribution record
+and acknowledge reused methods and dependencies.
 
-Queue selected reviews from the dashboard after creating an audit batch. Each
-job stores a reference to its prediction. The default active-job limit is 1,000.
-A full queue rejects a batch atomically with HTTP 429. Claims use expiring
-tokens and retry limits. Earlier deadlines take precedence, with priority
-breaking ties. Reviewers can complete a claim or return it to the queue.
-Labels submitted through other import routes also reconcile completed jobs.
-
-The incident-evidence control shows error evidence, returned and pending counts,
-and observed feedback latency. The observations can leave model deterioration
-and feedback disruption indistinguishable. The response explicitly retains that
-uncertainty.
-
-For optional API access control set QUEUELENS_API_TOKEN before launch and enter
-the same value under API access in the dashboard. Tokens stay in browser
-sessionStorage for that tab. API documentation and the static page remain
-readable. The API token represents one shared access level.
-
-## Review-driven model learning
-
-```bash
-python examples/online_review_learning.py --policy adaptive
-```
-
-This experiment trains a River model, selects reviews after prediction, and
-applies training updates only when selected labels arrive. It compares frozen
-and updating models under the same review budget. Pending reviews are capped
-at 40 for this experiment. Both policies handled the severe label reversal
-poorly in the development run, despite successfully consuming the returned
-labels. Strong adaptation performance remains a research target. The experiment
-uses ephemeral model state, with reproducible data and review seeds.
-
-Use single-batch assessments for the review-trained learner. The repaired rolling default combines per-block intervals conservatively.
-The optional fixed-independent pooled baseline requires stronger assumptions.
-
-The review queue enforces an admitted-job count and retains records in SQLite.
-It does not impose a global process-RAM or total-disk cap. The replay memory
-experiment records the narrower Python-allocation result for selected metadata.
+Frontend dependency notices are included in
+[`frontend/THIRD_PARTY_NOTICES.txt`](frontend/THIRD_PARTY_NOTICES.txt). No
+project-level license file is currently included; agree on distribution and reuse
+terms with the project owner and relevant university before adding one.
